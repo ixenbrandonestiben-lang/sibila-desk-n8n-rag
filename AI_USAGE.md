@@ -2,7 +2,7 @@
 
 > **Proyecto:** Sibila Desk — Plataforma de Gestión de Incidentes TI, Analítica SQL Real y Asistencia Técnica RAG  
 > **Repositorio:** `sibila-desk-n8n-rag`  
-> **Versión SemVer:** `v0.1.0-alpha` *(actualizar según hito: `v0.1.0` / `v0.2.0` / `v1.0.0`)*  
+> **Versión SemVer:** `v0.2.0` *(actualizar según hito: `v0.1.0` / `v0.2.0` / `v1.0.0`)*  
 > **Equipo:** `[Nombre Dev 1 - Líder]` · `[Nombre Dev 2]` · `[Nombre Dev 3]`  
 > **Última actualización:** `2026-11-28`
 

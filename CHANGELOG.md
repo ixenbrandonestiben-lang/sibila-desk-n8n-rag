@@ -6,6 +6,8 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-11-28
+
 ### Added
 - Diagramas SVG oficiales del sistema incorporados en `docs/diagrams/` (`modelo-fisico-mysql.svg`, `flujo-backend-poo.svg`, `flujo-frontend-poo.svg`, `flujo-n8n-qdrant-rag.svg`, `flujo-gitflow-semver.svg`, `paleta-colores-sibila-desk.svg`) (`US-15`).
 - Documento de pruebas funcionales obligatorias en `docs/functional-tests-report.md` cubriendo protocolo E2E, payloads, verificacion SQL/Qdrant y criterios de aceptacion de las pruebas #1 a #10 (`US-15`).

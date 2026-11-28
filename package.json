@@ -1,6 +1,6 @@
 {
   "name": "sibila-desk-n8n-rag",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Sibila Desk - n8n Local Workflows, Qdrant Cloud Web 1:1 Replica Scripts and RAG Documentation",
   "type": "module",
   "license": "MIT",
