@@ -47,3 +47,116 @@ Antes de ejecutar la bateria E2E, verificar que los tres repositorios hermanos e
 ---
 
 ## 3. Ejecucion Detallada por Prueba
+
+### Prueba #1 · Consulta RAG con Coincidencia Real — Conectividad (`CONNECTIVITY`)
+
+- **Objetivo:** Verificar que ante un incidente de conectividad documentado en la base de conocimiento activa y verificada, Flow 2 recupere fuentes relevantes en Qdrant Cloud (`3072` dims `Cosine`, `score >= 0.72`) y `gemini-2.5-flash` genere orientacion tecnica fundamentada en JSON sin emojis.
+- **Endpoint:** `POST /api/v1/incidents/:id/assist` (JWT rol `SUPPORT_TECH`, `SUPPORT_LEAD` o `ADMIN`).
+- **Payload de prueba (ejemplo):**
+  ```json
+  {
+    "title": "Falla de resolucion DNS al conectar VPN corporativa",
+    "description": "Al conectarse a la VPN corporativa los usuarios no pueden abrir portales internos y el navegador muestra NXDOMAIN, aunque internet externo funciona."
+  }
+  ```
+- **Criterios de aceptacion:**
+  - HTTP `200 OK` con `status: "ANSWERED"`.
+  - `suggestedSolution` no vacia, en espanol tecnico sobrio y **0 emojis**.
+  - `recommendedSteps` contiene pasos concretos presentes en el articulo recuperado.
+  - `sources` contiene al menos 1 articulo activo y verificado con `articleId` y `similarityScore >= 0.72`.
+- **Verificacion SQL (MySQL 8):**
+  ```sql
+  SELECT q.id AS query_id, s.code AS ai_status, r.model_used, r.applied_threshold,
+         rs.article_id, rs.similarity_score
+  FROM ai_queries q
+  JOIN ai_query_statuses s ON s.id = q.ai_status_id
+  JOIN ai_responses r ON r.query_id = q.id
+  JOIN response_sources rs ON rs.response_id = r.id
+  ORDER BY q.id DESC
+  LIMIT 5;
+  ```
+- **Evidencia (captura/log):** `[Adjuntar captura de /pages/assistant.html + respuesta Swagger/JSON + consulta SQL]`
+
+---
+
+### Prueba #2 · Consulta RAG con Coincidencia Real — Aplicaciones / Software (`APPLICATIONS` / `SOFTWARE`)
+
+- **Objetivo:** Confirmar que la busqueda semantica generaliza correctamente en una segunda categoria tecnica distinta a conectividad, recuperando articulos de `APPLICATIONS` o `SOFTWARE` con `similarityScore >= 0.72`.
+- **Endpoint:** `POST /api/v1/incidents/:id/assist` (JWT rol TI).
+- **Payload de prueba (ejemplo):**
+  ```json
+  {
+    "title": "Error de sincronizacion de correo en cliente corporativo",
+    "description": "El cliente de correo queda bloqueado en actualizando carpetas y no descarga mensajes nuevos tras cambio de contrasena."
+  }
+  ```
+- **Criterios de aceptacion:**
+  - HTTP `200 OK` con `status: "ANSWERED"`.
+  - `sources[].categoryCode` corresponde a `APPLICATIONS` o `SOFTWARE` con `similarityScore >= 0.72`.
+  - Ningun paso inventado fuera de `<verified_context>`.
+- **Evidencia (captura/log):** `[Adjuntar captura de UI + payload JSON + ejecucion Flow 2 en n8n]`
+
+---
+
+### Prueba #3 · Incidente Sin Base Documentada (`NO_RESULTS` — 0% Alucinaciones)
+
+- **Objetivo:** Comprobar que cuando ningun articulo activo y verificado supera `RAG_SIMILARITY_THRESHOLD = 0.72`, Flow 2 corta el flujo en el nodo `IF` (`Has Verified Hits (>= 1)`) **antes de invocar a `gemini-2.5-flash`**, devolviendo `NO_RESULTS` sin inventar soluciones.
+- **Endpoint:** `POST /api/v1/incidents/:id/assist` (JWT rol TI).
+- **Payload de prueba (ejemplo fuera de dominio TI documentado):**
+  ```json
+  {
+    "title": "Falla en caldera de maquina de cafe industrial",
+    "description": "La maquina espresso del piso 3 muestra codigo E99 en la valvula de vapor y no calienta agua."
+  }
+  ```
+- **Respuesta esperada (`200 OK`):**
+  ```json
+  {
+    "status": "NO_RESULTS",
+    "suggestedSolution": "No se encontraron articulos activos y verificados en la base de conocimiento con similitud suficiente para este incidente. Se recomienda escalar el caso a soporte especializado y documentar la solucion una vez resuelto.",
+    "recommendedSteps": [],
+    "sources": [],
+    "appliedThreshold": 0.72,
+    "modelUsed": "none"
+  }
+  ```
+- **Verificacion en n8n y MySQL 8:**
+  - En el historial de ejecuciones de n8n, confirmar que el nodo `Gemini 2.5 Flash RAG Synthesis` **no fue ejecutado**.
+  - En MySQL 8, confirmar que `ai_queries` quedo registrada con `ai_query_statuses.code = 'NO_RESULTS'` y `0` filas en `response_sources`.
+- **Evidencia (captura/log):** `[Adjuntar captura de ejecucion Flow 2 en n8n mostrando rama FALSE + UI NO_RESULTS]`
+
+---
+
+### Prueba #4 · Gestion y Filtrado Combinado de Incidentes + Alcance por Rol/Area (RF01)
+
+- **Objetivo:** Validar el alta de incidentes con catalogos reales, el filtrado combinado por categoria, prioridad, estado y rango de fechas, y la restriccion de visibilidad para `REQUESTER` (solo incidentes de su `area_id`).
+- **Endpoints:** `POST /api/v1/incidents`, `GET /api/v1/incidents?categoryId=3&priorityId=3&statusId=1&startDate=2026-11-01&endDate=2026-11-28`, `PATCH /api/v1/incidents/:id/status`.
+- **Criterios de aceptacion:**
+  - Alta persiste correctamente en `incidents` validando llaves foraneas a tablas catalogo.
+  - Al pasar estado a `RESOLVED` o `CLOSED` (`is_final = 1`), el trigger `trg_incidents_before_update_status` asigna `resolved_at` automaticamente.
+  - Usuario `REQUESTER` recibe unicamente incidentes de su area y `403 Forbidden` al intentar cambiar estado.
+- **Verificacion SQL (MySQL 8):**
+  ```sql
+  SELECT i.id, i.title, c.code AS category, p.code AS priority, s.code AS status, i.created_at, i.resolved_at
+  FROM incidents i
+  JOIN categories c ON c.id = i.category_id
+  JOIN priority_levels p ON p.id = i.priority_id
+  JOIN incident_statuses s ON s.id = i.status_id
+  WHERE i.category_id = 3 AND i.priority_id = 3
+  ORDER BY i.created_at DESC
+  LIMIT 10;
+  ```
+- **Evidencia (captura/log):** `[Adjuntar captura de /pages/incidents.html + prueba 403 en Swagger]`
+
+---
+
+### Prueba #5 · Contraste Exacto Analitica SQL vs Dashboard SVG Nativo (RF06 / RF07)
+
+- **Objetivo:** Verificar que los 7 KPIs mostrados en `/pages/dashboard.html` (graficos 100% SVG nativo, sin Chart.js ni Canvas) coincidan exactamente con las consultas SQL reales de `database/dql/analytics.sql` y `sp_get_analytics_summary`.
+- **Endpoints:** `GET /api/v1/analytics/summary`, `GET /api/v1/analytics/trend?granularity=daily`.
+- **Criterios de aceptacion:**
+  - Coincidencia 100% numerica en: (1) total por periodo, (2) frecuencia y porcentaje por categoria, (3) tendencia diaria/semanal, (4) tasa de resolucion, (5) tiempo promedio de resolucion por categoria, (6) categoria mas recurrente y (7) distribucion por prioridad.
+  - Al cambiar filtros combinados en `FilterBarComponent`, los graficos SVG se actualizan coherentemente en tema *Ivory Editorial* y *Obsidian Oracle*.
+- **Evidencia (captura/log):** `[Adjuntar captura comparativa lado a lado: consola MySQL dql/analytics.sql vs /pages/dashboard.html]`
+
+---
