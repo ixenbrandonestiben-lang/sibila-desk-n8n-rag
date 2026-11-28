@@ -1,10 +1,10 @@
 # AI_USAGE — Registro de Tutoría Técnica y Trazabilidad de Uso de IA
 
 > **Proyecto:** Sibila Desk — Plataforma de Gestión de Incidentes TI, Analítica SQL Real y Asistencia Técnica RAG  
-> **Repositorio:** `[sibila-desk-backend | sibila-desk-frontend | sibila-desk-n8n-rag]`  
-> **Versión SemVer:** `v1.0.0` *(actualizar según hito: `v0.1.0` / `v0.2.0` / `v1.0.0`)*  
+> **Repositorio:** `sibila-desk-n8n-rag`  
+> **Versión SemVer:** `v0.1.0-alpha` *(actualizar según hito: `v0.1.0` / `v0.2.0` / `v1.0.0`)*  
 > **Equipo:** `[Nombre Dev 1 - Líder]` · `[Nombre Dev 2]` · `[Nombre Dev 3]`  
-> **Última actualización:** `[AAAA-MM-DD]`
+> **Última actualización:** `2026-11-28`
 
 ---
 
@@ -81,7 +81,7 @@ Lista de decisiones arquitectónicas donde el equipo definió o corrigió el rum
 
 - [ ] Todas las consultas de Swagger (`/api/docs` con `Bearer JWT`) fueron probadas manualmente por el equipo.
 - [ ] Los 7 KPIs del Dashboard SVG coinciden al 100% con las consultas reales de `database/dql/analytics.sql`.
-- [ ] La réplica `knowledge_articles` ↔ `sibila_knowledge_articles` (`3072` dims `Cosine`) fue auditada 1:1 con `npm run verify:replica`.
+- [ ] La réplica `knowledge_articles` <-> `sibila_knowledge_articles` (`3072` dims `Cosine`) fue auditada 1:1 con `npm run verify:replica`.
 - [ ] Las 10 pruebas funcionales obligatorias fueron ejecutadas y documentadas en `docs/functional-tests-report.md`.
 - [ ] `.env` quedó fuera de Git; `.env.example` y `workflows/*.json` están libres de claves, tokens y contraseñas.
 - [ ] El historial de commits y PRs en `develop` y `main` refleja trabajo progresivo e individual de los 3 desarrolladores.
