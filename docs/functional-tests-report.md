@@ -160,3 +160,108 @@ Antes de ejecutar la bateria E2E, verificar que los tres repositorios hermanos e
 - **Evidencia (captura/log):** `[Adjuntar captura comparativa lado a lado: consola MySQL dql/analytics.sql vs /pages/dashboard.html]`
 
 ---
+
+### Prueba #6 · Desactivacion de Articulo y Replica 1:1 en Qdrant Cloud (RF02 / RF03)
+
+- **Objetivo:** Comprobar que al desactivar un articulo en MySQL (`is_active = 0`), la replica en Qdrant Cloud se actualiza inmediatamente via Flow 1 (`mode: "sync_state"`) sin duplicar puntos ni consumir cuota de embeddings, y el articulo deja de ser recuperado por el asistente RAG.
+- **Pasos de ejecucion:**
+  1. Seleccionar un articulo activo y verificado utilizado en la Prueba #1 (por ejemplo, `article_id = 12`).
+  2. Ejecutar `PATCH /api/v1/knowledge/12/status` con `{ "isActive": false, "isVerified": true }` (o usar el switch en `/pages/knowledge.html` como `ADMIN` / `SUPPORT_LEAD`).
+  3. Verificar en MySQL que el trigger `trg_articles_before_update_sync` marco `sync_pending = 1` y que tras Flow 1, `sp_mark_article_synced(12)` restablecio `sync_pending = 0`.
+  4. Ejecutar `npm run verify:replica` en `sibila-desk-n8n-rag` y confirmar 0 discrepancias 1:1.
+  5. Verificar en Qdrant Cloud Web que el punto `id = 12` tiene `payload.is_active = false`.
+  6. Repetir exactamente la consulta RAG de la Prueba #1 y confirmar que `articleId = 12` **no aparece** en `sources`.
+- **Verificacion SQL (MySQL 8):**
+  ```sql
+  SELECT id, title, is_active, is_verified, sync_pending, updated_at
+  FROM knowledge_articles
+  WHERE id = 12;
+  ```
+- **Evidencia (captura/log):** `[Adjuntar captura de Qdrant Cloud Web + salida npm run verify:replica + consulta RAG posterior]`
+
+---
+
+### Prueba #7 · Bloqueo de Consulta RAG con Descripcion Vacia
+
+- **Objetivo:** Confirmar defensa en profundidad en las tres capas (Frontend, Backend Express y respaldo en Flow 2 n8n) cuando se intenta solicitar asistencia con `description` vacia o compuesta unicamente de espacios.
+- **Endpoint:** `POST /api/v1/incidents/:id/assist` y respaldo directo `POST /webhook/sibila-rag-assist`.
+- **Payload de prueba:**
+  ```json
+  {
+    "title": "Incidente sin detalle",
+    "description": "    "
+  }
+  ```
+- **Criterios de aceptacion:**
+  - Frontend deshabilita envio y muestra validacion local limpia.
+  - Express (`AiAssistantValidator`) responde `400 Bad Request` sin invocar a n8n ni crear registros basura.
+  - Como respaldo, Flow 2 en n8n tambien devuelve `400` con `status: "ERROR"` si recibe `description` vacia.
+- **Evidencia (captura/log):** `[Adjuntar captura de validacion UI + respuesta 400 en Swagger]`
+
+---
+
+### Prueba #8 · Resiliencia ante Fallo Externo de Gemini / Qdrant (`503` y Estado `ERROR`)
+
+- **Objetivo:** Verificar que si Google Gemini o Qdrant Cloud fallan (clave invalida, cuota agotada o timeout), el sistema no se cae, no expone claves ni *stack traces*, registra `ERROR` en `ai_queries` y muestra una alerta clara al tecnico.
+- **Pasos de ejecucion:**
+  1. Configurar temporalmente una `GEMINI_API_KEY` invalida en `.env` de `sibila-desk-n8n-rag` y recrear el contenedor n8n (`docker compose up -d --force-recreate`).
+  2. Solicitar asistencia RAG desde `/pages/assistant.html` o `POST /api/v1/incidents/:id/assist`.
+  3. Confirmar que Flow 2 responde `503` con `{ "status": "ERROR", ... }` via nodo `Respond 503 Service Error`.
+  4. Confirmar que Express ejecuta `sp_close_ai_query(..., 'ERROR', ...)` y retorna `503 ExternalServiceError` limpio al cliente.
+  5. Restaurar la `GEMINI_API_KEY` valida y recrear el contenedor.
+- **Verificacion SQL (MySQL 8):**
+  ```sql
+  SELECT q.id, q.incident_id, s.code AS ai_status, q.created_at
+  FROM ai_queries q
+  JOIN ai_query_statuses s ON s.id = q.ai_status_id
+  WHERE s.code = 'ERROR'
+  ORDER BY q.id DESC
+  LIMIT 5;
+  ```
+- **Evidencia (captura/log):** `[Adjuntar captura de alerta en UI + respuesta 503 + registro ERROR en MySQL]`
+
+---
+
+### Prueba #9 · Consulta de Historial Completo de Asistencias por Incidente (RF08)
+
+- **Objetivo:** Comprobar la trazabilidad completa de todas las asistencias solicitadas sobre un incidente (incluyendo estados `ANSWERED`, `NO_RESULTS` y `ERROR`), sus fuentes citadas con porcentaje de similitud y su calificacion asociada.
+- **Endpoint:** `GET /api/v1/incidents/:id/assists` (JWT rol TI) y seccion de historial en `/pages/assistant.html`.
+- **Criterios de aceptacion:**
+  - Retorna lista ordenada cronologicamente con `queryId`, `status`, `question`, `suggestedSolution`, `recommendedSteps`, `sources[]` (`articleId`, `similarityScore`) y `rating` (si existe).
+  - Todo contenido renderizado en UI usa `textContent` / `dom.sanitizer.js` (anti-XSS).
+- **Evidencia (captura/log):** `[Adjuntar captura del historial en /pages/assistant.html + JSON de GET /api/v1/incidents/:id/assists]`
+
+---
+
+### Prueba #10 · Calificacion Tecnica 1 a 5 de Respuesta IA (RF08)
+
+- **Objetivo:** Validar que un tecnico puede calificar una respuesta generada por el asistente RAG con puntuacion de `1` a `5` estrellas SVG (`RatingStarsComponent`, 0 emojis) y comentario opcional, respetando las restricciones de integridad en MySQL (`CHECK (score BETWEEN 1 AND 5)` y `UNIQUE (response_id)`).
+- **Endpoint:** `POST /api/v1/ai-responses/:id/rating` (JWT rol TI).
+- **Payload de prueba:**
+  ```json
+  {
+    "score": 5,
+    "comment": "Los pasos de diagnostico DNS sobre VPN resolvieron el incidente en menos de 10 minutos."
+  }
+  ```
+- **Criterios de aceptacion:**
+  - HTTP `201 Created` para puntuacion valida `1..5`.
+  - HTTP `400 Bad Request` si `score` esta fuera de rango (ej. `0` o `6`).
+  - HTTP `409 Conflict` si se intenta calificar dos veces la misma `response_id`.
+- **Verificacion SQL (MySQL 8):**
+  ```sql
+  SELECT rt.id, rt.response_id, rt.user_id, rt.score, rt.comment, rt.created_at
+  FROM ratings rt
+  ORDER BY rt.id DESC
+  LIMIT 5;
+  ```
+- **Evidencia (captura/log):** `[Adjuntar captura de RatingStarsComponent SVG + respuesta 201 + fila en tabla ratings]`
+
+---
+
+## 4. Criterio de Cierre de QA Previo a Release `v1.0.0`
+
+- [ ] 10 / 10 pruebas ejecutadas en el entorno integrado de 3 contenedores (`sibila-net`) + Qdrant Cloud Web.
+- [ ] Capturas y salidas SQL adjuntadas en cada seccion.
+- [ ] `npm run verify:replica` reporta 0 articulos faltantes, 0 extras y 0 con `sync_pending = 1`.
+- [ ] Auditoria de seguridad confirmada: 0 secretos en Git, 0 emojis en UI/JSON/docs y 0 llamadas directas del navegador a MySQL, n8n, Qdrant o Gemini.
