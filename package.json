@@ -1,0 +1,16 @@
+{
+  "name": "sibila-desk-n8n-rag",
+  "version": "0.1.0",
+  "description": "Sibila Desk - n8n Local Workflows, Qdrant Cloud Web 1:1 Replica Scripts and RAG Documentation",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "setup:qdrant": "node qdrant/setup.script.js",
+    "verify:replica": "node qdrant/verifyReplica.script.js"
+  },
+  "dependencies": {
+    "@qdrant/js-client-rest": "^1.13.0",
+    "dotenv": "^16.4.7",
+    "mysql2": "^3.12.0"
+  }
+}
