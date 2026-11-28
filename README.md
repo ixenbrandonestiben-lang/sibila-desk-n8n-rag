@@ -23,7 +23,9 @@ sibila-desk-n8n-rag/
 ├── prompts/                    # System Prompt inalterable versionado (0 emojis)
 ├── docs/
 │   ├── diagrams/               # Diagramas SVG oficiales del sistema
-│   └── functional-tests-report.md
+│   ├── data-analysis-report.md # Informe de Analisis de Datos (7 KPIs SQL)
+│   ├── functional-tests-report.md # Evidencia de las 10 pruebas obligatorias
+│   └── final-presentation.md   # Guion y estructura de presentacion final
 ├── .env.example
 ├── .gitignore
 ├── AI_USAGE.md
