@@ -1,0 +1,475 @@
+{
+  "name": "01 - Sibila Desk Knowledge Indexing & 1:1 Replica (RF03)",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "sibila-index-article",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "a1000001-0001-4000-8000-000000000001",
+      "name": "Webhook Index Article",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        -960,
+        240
+      ],
+      "webhookId": "sibila-index-article"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const input = $input.first().json;\nconst headers = input.headers || {};\nconst providedKey = String(headers['x-sibila-internal-key'] || headers['X-Sibila-Internal-Key'] || '').trim();\nconst expectedKey = String($env.SIBILA_INTERNAL_KEY || '').trim();\n\nif (!expectedKey || providedKey !== expectedKey) {\n  return [{\n    json: {\n      authorized: false,\n      valid: false,\n      httpStatus: 401,\n      errorMessage: 'Unauthorized internal webhook key'\n    }\n  }];\n}\n\nconst body = input.body || {};\nconst mode = String(body.mode || 'upsert').trim().toLowerCase();\nif (mode !== 'upsert' && mode !== 'sync_state') {\n  return [{\n    json: {\n      authorized: true,\n      valid: false,\n      httpStatus: 400,\n      errorMessage: 'Invalid mode: expected \"upsert\" or \"sync_state\"'\n    }\n  }];\n}\n\nlet rawArticles = [];\nif (Array.isArray(body.articles)) {\n  rawArticles = body.articles;\n} else if (body.article && typeof body.article === 'object') {\n  rawArticles = [body.article];\n} else if (body.article_id !== undefined || body.articleId !== undefined || body.id !== undefined) {\n  rawArticles = [body];\n}\n\nif (rawArticles.length === 0) {\n  return [{\n    json: {\n      authorized: true,\n      valid: false,\n      httpStatus: 400,\n      errorMessage: 'Payload must include article data or a non-empty articles array'\n    }\n  }];\n}\n\nconst toBool = (value, fallback = false) => {\n  if (typeof value === 'boolean') return value;\n  if (typeof value === 'number') return value === 1;\n  if (typeof value === 'string') return value.toLowerCase() === 'true' || value === '1';\n  return fallback;\n};\n\nconst nowIso = new Date().toISOString();\nconst outputItems = [];\n\nfor (const raw of rawArticles) {\n  const articleId = Number.parseInt(raw.article_id ?? raw.articleId ?? raw.id, 10);\n  if (!Number.isInteger(articleId) || articleId <= 0) {\n    return [{\n      json: {\n        authorized: true,\n        valid: false,\n        httpStatus: 400,\n        errorMessage: 'Every article must include a positive integer article_id'\n      }\n    }];\n  }\n\n  const isActive = toBool(raw.is_active ?? raw.isActive, true);\n  const isVerified = toBool(raw.is_verified ?? raw.isVerified, false);\n  const updatedAt = String(raw.updated_at ?? raw.updatedAt ?? nowIso).trim();\n\n  if (mode === 'sync_state') {\n    outputItems.push({\n      json: {\n        authorized: true,\n        valid: true,\n        mode,\n        articleId,\n        qdrantPayloadUpdate: {\n          payload: {\n            is_active: isActive,\n            is_verified: isVerified,\n            updated_at: updatedAt\n          },\n          points: [articleId]\n        }\n      }\n    });\n    continue;\n  }\n\n  const title = String(raw.title || '').trim();\n  const problem = String(raw.problem || '').trim();\n  const symptoms = String(raw.symptoms || '').trim();\n  const cause = String(raw.cause || '').trim();\n  const solution = String(raw.solution || '').trim();\n  const categoryId = Number.parseInt(raw.category_id ?? raw.categoryId, 10);\n  const categoryCode = String(raw.category_code ?? raw.categoryCode ?? '').trim().toUpperCase();\n  const categoryName = String(raw.category_name ?? raw.categoryName ?? '').trim();\n  const createdAt = String(raw.created_at ?? raw.createdAt ?? nowIso).trim();\n\n  if (!title || !problem || !solution || !Number.isInteger(categoryId) || !categoryCode || !categoryName) {\n    return [{\n      json: {\n        authorized: true,\n        valid: false,\n        httpStatus: 400,\n        errorMessage: `Article ${articleId} is missing required fields for upsert (title, problem, solution, category_id, category_code, category_name)`\n      }\n    }];\n  }\n\n  const canonicalText = [\n    `Category: ${categoryName}`,\n    `Title: ${title}`,\n    `Problem: ${problem}`,\n    `Symptoms: ${symptoms}`,\n    `Cause: ${cause}`,\n    `Solution: ${solution}`\n  ].join(' | ');\n\n  const mirrorPayload = {\n    article_id: articleId,\n    title,\n    problem,\n    symptoms,\n    cause,\n    solution,\n    category_id: categoryId,\n    category_code: categoryCode,\n    category_name: categoryName,\n    is_active: isActive,\n    is_verified: isVerified,\n    created_at: createdAt,\n    updated_at: updatedAt\n  };\n\n  outputItems.push({\n    json: {\n      authorized: true,\n      valid: true,\n      mode,\n      articleId,\n      canonicalText,\n      mirrorPayload,\n      geminiEmbedBody: {\n        model: 'models/gemini-embedding-001',\n        content: {\n          parts: [\n            { text: canonicalText }\n          ]\n        },\n        taskType: 'RETRIEVAL_DOCUMENT',\n        outputDimensionality: 3072\n      }\n    }\n  });\n}\n\nreturn outputItems;"
+      },
+      "id": "a1000001-0001-4000-8000-000000000002",
+      "name": "Validate Auth & Normalize Articles",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -720,
+        240
+      ],
+      "notes": "Why Code: validates internal webhook header, supports both single-article and batch payloads, enforces required fields, and constructs the canonical text and 1:1 snake_case mirror payload in one step."
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "c1000001-0001-4000-8000-000000000001",
+              "leftValue": "={{ $json.valid }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "a1000001-0001-4000-8000-000000000003",
+      "name": "Is Request Valid",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        -480,
+        240
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: false, status: 'ERROR', error: $json.errorMessage || 'Invalid request' }) }}",
+        "options": {
+          "responseCode": "={{ $json.httpStatus || 400 }}"
+        }
+      },
+      "id": "a1000001-0001-4000-8000-000000000004",
+      "name": "Respond Client Error",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        -220,
+        460
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "c1000001-0001-4000-8000-000000000002",
+              "leftValue": "={{ $json.mode }}",
+              "rightValue": "upsert",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "a1000001-0001-4000-8000-000000000005",
+      "name": "Switch Mode (upsert vs sync_state)",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        -220,
+        140
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-embedding-001:embedContent",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "x-goog-api-key",
+              "value": "={{ $env.GEMINI_API_KEY }}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.geminiEmbedBody) }}",
+        "options": {
+          "timeout": 15000
+        }
+      },
+      "id": "a1000001-0001-4000-8000-000000000006",
+      "name": "Gemini Embed 3072",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        60,
+        20
+      ],
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const embedItems = $input.all();\nconst normalizedItems = $('Validate Auth & Normalize Articles').all();\nconst points = [];\nconst syncedIds = [];\n\nfor (let i = 0; i < embedItems.length; i += 1) {\n  const embedResponse = embedItems[i].json;\n  const source = normalizedItems[i]?.json;\n  const values = embedResponse?.embedding?.values;\n\n  if (!source || !Array.isArray(values) || values.length !== 3072) {\n    throw new Error(\n      `Invalid Gemini embedding dimensionality for article ${source?.articleId ?? 'unknown'}: expected 3072, received ${Array.isArray(values) ? values.length : 0}`\n    );\n  }\n\n  points.push({\n    id: source.articleId,\n    vector: values,\n    payload: source.mirrorPayload\n  });\n  syncedIds.push(source.articleId);\n}\n\nreturn [{\n  json: {\n    mode: 'upsert',\n    syncedIds,\n    qdrantUpsertBody: { points }\n  }\n}];"
+      },
+      "id": "a1000001-0001-4000-8000-000000000007",
+      "name": "Validate 3072 Vector & Build Qdrant Points",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        320,
+        20
+      ],
+      "onError": "continueErrorOutput",
+      "notes": "Why Code: enforces exact 3072 vector dimensionality per item and assembles deterministic 1:1 Qdrant points (point.id === article_id) into a single batch upsert payload."
+    },
+    {
+      "parameters": {
+        "method": "PUT",
+        "url": "={{ ($env.QDRANT_URL || '').replace(/\\/+$/, '') + '/collections/' + ($env.QDRANT_COLLECTION || 'sibila_knowledge_articles') + '/points?wait=true' }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "api-key",
+              "value": "={{ $env.QDRANT_API_KEY }}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.qdrantUpsertBody) }}",
+        "options": {
+          "timeout": 15000
+        }
+      },
+      "id": "a1000001-0001-4000-8000-000000000008",
+      "name": "Qdrant Upsert Points 1:1",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        580,
+        20
+      ],
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const meta = $('Validate 3072 Vector & Build Qdrant Points').first().json;\nreturn [{\n  json: {\n    ok: true,\n    mode: 'upsert',\n    syncedIds: meta.syncedIds,\n    count: meta.syncedIds.length\n  }\n}];"
+      },
+      "id": "a1000001-0001-4000-8000-000000000009",
+      "name": "Format Upsert Response",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        840,
+        20
+      ],
+      "notes": "Why Code: returns the deterministic contract { ok, mode, syncedIds, count } expected by sibila-desk-backend to invoke sp_mark_article_synced."
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ ($env.QDRANT_URL || '').replace(/\\/+$/, '') + '/collections/' + ($env.QDRANT_COLLECTION || 'sibila_knowledge_articles') + '/points/payload?wait=true' }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "api-key",
+              "value": "={{ $env.QDRANT_API_KEY }}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.qdrantPayloadUpdate) }}",
+        "options": {
+          "timeout": 15000
+        }
+      },
+      "id": "a1000001-0001-4000-8000-000000000010",
+      "name": "Qdrant Sync State Payload",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        320,
+        260
+      ],
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const sourceItems = $('Validate Auth & Normalize Articles').all();\nconst syncedIds = sourceItems.map((item) => item.json.articleId);\nreturn [{\n  json: {\n    ok: true,\n    mode: 'sync_state',\n    syncedIds,\n    count: syncedIds.length\n  }\n}];"
+      },
+      "id": "a1000001-0001-4000-8000-000000000011",
+      "name": "Format Sync State Response",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        840,
+        260
+      ],
+      "notes": "Why Code: aggregates synced article IDs across batch state updates into the standard { ok, mode, syncedIds, count } response."
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify($json) }}",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "id": "a1000001-0001-4000-8000-000000000012",
+      "name": "Respond 200 OK",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1100,
+        140
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: false, status: 'ERROR', error: 'External indexing service unavailable (Gemini or Qdrant Cloud)' }) }}",
+        "options": {
+          "responseCode": 503
+        }
+      },
+      "id": "a1000001-0001-4000-8000-000000000013",
+      "name": "Respond 503 Service Error",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        840,
+        460
+      ]
+    }
+  ],
+  "connections": {
+    "Webhook Index Article": {
+      "main": [
+        [
+          {
+            "node": "Validate Auth & Normalize Articles",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate Auth & Normalize Articles": {
+      "main": [
+        [
+          {
+            "node": "Is Request Valid",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is Request Valid": {
+      "main": [
+        [
+          {
+            "node": "Switch Mode (upsert vs sync_state)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond Client Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch Mode (upsert vs sync_state)": {
+      "main": [
+        [
+          {
+            "node": "Gemini Embed 3072",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Qdrant Sync State Payload",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gemini Embed 3072": {
+      "main": [
+        [
+          {
+            "node": "Validate 3072 Vector & Build Qdrant Points",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond 503 Service Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate 3072 Vector & Build Qdrant Points": {
+      "main": [
+        [
+          {
+            "node": "Qdrant Upsert Points 1:1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond 503 Service Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Qdrant Upsert Points 1:1": {
+      "main": [
+        [
+          {
+            "node": "Format Upsert Response",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond 503 Service Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format Upsert Response": {
+      "main": [
+        [
+          {
+            "node": "Respond 200 OK",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Qdrant Sync State Payload": {
+      "main": [
+        [
+          {
+            "node": "Format Sync State Response",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond 503 Service Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format Sync State Response": {
+      "main": [
+        [
+          {
+            "node": "Respond 200 OK",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "01000000-0000-4000-8000-000000000001",
+  "meta": {
+    "instanceId": "sibila-desk-n8n-local"
+  },
+  "tags": [
+    {
+      "name": "sibila-desk"
+    },
+    {
+      "name": "rf03"
+    },
+    {
+      "name": "qdrant-cloud"
+    }
+  ]
+}
