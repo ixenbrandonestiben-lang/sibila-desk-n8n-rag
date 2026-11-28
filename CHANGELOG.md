@@ -6,6 +6,10 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/
 
 ## [Unreleased]
 
+### Added
+- Informe de Analisis de Datos en `docs/data-analysis-report.md` con las 7 consultas SQL exactas de RF06, matriz de contraste SQL vs Dashboard SVG (Prueba #5) y conclusiones respaldadas por evidencia (`US-10`).
+- Guion y estructura de la Presentacion Final en `docs/final-presentation.md` bajo lineamiento visual Obsidian Oracle (0 emojis), 11 slides y demo en vivo cronometrada para Dev 1, Dev 2 y Dev 3 (`US-15`).
+
 ## [0.2.0] - 2026-11-28
 
 ### Added
