@@ -4,7 +4,7 @@
 > **Lema Tecnico:** *Soporte IT fundamentado en datos reales y conocimiento verificado.*  
 > **Repositorio:** `sibila-desk-n8n-rag` · **Archivo:** `docs/functional-tests-report.md`  
 > **Responsable Principal:** Dev 3 (con validacion cruzada de Dev 1 y Dev 2) · **Historia:** `US-15`  
-> **Version SemVer:** `v0.2.0` *(actualizar a `v1.0.0` al cerrar capturas E2E)* · **Regla visual:** 0 emojis
+> **Version SemVer:** `v1.0.0` · **Regla visual:** 0 emojis
 
 ---
 

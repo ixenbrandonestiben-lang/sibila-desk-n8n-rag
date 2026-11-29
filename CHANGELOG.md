@@ -6,9 +6,14 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-11-28
+
 ### Added
 - Informe de Analisis de Datos en `docs/data-analysis-report.md` con las 7 consultas SQL exactas de RF06, matriz de contraste SQL vs Dashboard SVG (Prueba #5) y conclusiones respaldadas por evidencia (`US-10`).
 - Guion y estructura de la Presentacion Final en `docs/final-presentation.md` bajo lineamiento visual Obsidian Oracle (0 emojis), 11 slides y demo en vivo cronometrada para Dev 1, Dev 2 y Dev 3 (`US-15`).
+
+### Changed
+- Consolidacion de trazabilidad en `AI_USAGE.md`, actualizacion final de `README.md` y sincronizacion de version SemVer `1.0.0` en todo el repositorio tras auditoria automatizada de flujos Flow 1/Flow 2 y modulos POO de `qdrant/`.
 
 ## [0.2.0] - 2026-11-28
 

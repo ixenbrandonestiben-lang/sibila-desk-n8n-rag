@@ -1,5 +1,6 @@
 # Sibila Desk — n8n Local, Qdrant Cloud Web y RAG (`sibila-desk-n8n-rag`)
 
+> **Version SemVer:** `v1.0.0`  
 > *Soporte IT fundamentado en datos reales y conocimiento verificado.* — *Verified Knowledge. Grounded IT Support.*
 
 Repositorio hermano de **Sibila Desk** dedicado a la orquestacion de flujos **n8n local** (Docker), administracion y auditoria de la replica vectorial 1:1 en **Qdrant Cloud Web** (`3072` dims · `Cosine`), integracion con **Google Gemini** (`gemini-embedding-001` y `gemini-2.5-flash`) y documentacion transversal del proyecto.
