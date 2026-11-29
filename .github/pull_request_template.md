@@ -1,10 +1,8 @@
-# Pull Request — Sibila Desk
-
-> Copiar este archivo en `.github/pull_request_template.md` dentro de cada uno de los 3 repositorios hermanos.
+# Pull Request — Sibila Desk (`sibila-desk-n8n-rag`)
 
 ## Historia y Alcance
 - **Historia:** `US-XX`
-- **Repositorio:** `[sibila-desk-backend | sibila-desk-frontend | sibila-desk-n8n-rag]`
+- **Repositorio:** `sibila-desk-n8n-rag`
 - **Rama origen (Source):** `[feature/us-XX-slug | fix/scope-slug | release/v1.0.0 | hotfix/v1.0.1-slug]`
 - **Rama destino (Target):** `[develop | main]`
 - **Desarrollador:** `[Dev 1 | Dev 2 | Dev 3]`

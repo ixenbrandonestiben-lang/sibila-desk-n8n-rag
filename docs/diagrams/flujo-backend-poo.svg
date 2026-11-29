@@ -1,0 +1,221 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1640 1060" width="1640" height="1060" font-family="Segoe UI, system-ui, -apple-system, sans-serif">
+  <defs>
+    <filter id="card-shadow" x="-3%" y="-3%" width="106%" height="108%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0F172A" flood-opacity="0.08"/>
+    </filter>
+    <marker id="flow-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+    </marker>
+    <marker id="data-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <marker id="ai-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7C3AED"/>
+    </marker>
+    <marker id="err-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#DC2626"/>
+    </marker>
+  </defs>
+
+  <rect width="1640" height="1060" fill="#F8FAFC"/>
+
+  <rect x="28" y="20" width="1584" height="74" rx="12" fill="#0F172A"/>
+  <text x="52" y="52" fill="#FFFFFF" font-size="22" font-weight="700">Sibila Desk — Complete Backend POO Request Flow (sibila-desk-backend)</text>
+  <text x="52" y="77" fill="#94A3B8" font-size="13.5">Node.js 20+ ESM · Express 5 · Layered MVC · JWT Roles &amp; Areas · MySQL 8 InnoDB · n8n Local + Gemini 3072 · Qdrant Cloud Web</text>
+
+  <!-- Connections -->
+  <path d="M 320 225 L 368 225" fill="none" stroke="#2563EB" stroke-width="2.4" marker-end="url(#flow-arrow)"/>
+  <path d="M 650 225 L 698 225" fill="none" stroke="#2563EB" stroke-width="2.4" marker-end="url(#flow-arrow)"/>
+  <path d="M 980 225 L 1028 225" fill="none" stroke="#2563EB" stroke-width="2.4" marker-end="url(#flow-arrow)"/>
+  <path d="M 1310 225 L 1358 225" fill="none" stroke="#2563EB" stroke-width="2.4" marker-end="url(#flow-arrow)"/>
+  <path d="M 1484 328 L 1484 378" fill="none" stroke="#2563EB" stroke-width="2.4" marker-end="url(#flow-arrow)"/>
+  <path d="M 1358 475 L 1280 475" fill="none" stroke="#2563EB" stroke-width="2.4" marker-end="url(#flow-arrow)"/>
+  <path d="M 920 475 L 842 475" fill="none" stroke="#059669" stroke-width="2.4" marker-end="url(#data-arrow)"/>
+  <path d="M 1100 580 L 1100 658" fill="none" stroke="#7C3AED" stroke-width="2.4" marker-end="url(#ai-arrow)"/>
+  <path d="M 480 475 L 402 475" fill="none" stroke="#059669" stroke-width="2.4" marker-end="url(#data-arrow)"/>
+  <path d="M 880 755 L 782 755" fill="none" stroke="#7C3AED" stroke-width="2.4" marker-end="url(#ai-arrow)"/>
+  <path d="M 440 755 L 362 755" fill="none" stroke="#7C3AED" stroke-width="2.4" marker-end="url(#ai-arrow)"/>
+
+  <path d="M 1170 328 L 1170 890" fill="none" stroke="#DC2626" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#err-arrow)"/>
+  <path d="M 1484 580 L 1484 890" fill="none" stroke="#DC2626" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#err-arrow)"/>
+  <path d="M 660 580 L 660 890" fill="none" stroke="#DC2626" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#err-arrow)"/>
+
+  <!-- Row 1 -->
+  <g filter="url(#card-shadow)">
+    <rect x="30" y="130" width="290" height="198" rx="10" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.6"/>
+    <rect x="30" y="130" width="290" height="36" rx="10" fill="#1E3A8A"/>
+    <rect x="30" y="152" width="290" height="14" fill="#1E3A8A"/>
+    <text x="46" y="153" fill="#FFFFFF" font-size="13.5" font-weight="700">01 · External Client</text>
+    <text x="46" y="188" fill="#1E293B" font-size="12" font-weight="600">• sibila-desk-frontend</text>
+    <text x="46" y="206" fill="#475569" font-size="11.5">  (HTML/CSS/JS POO · Node no Nginx)</text>
+    <text x="46" y="228" fill="#1E293B" font-size="12" font-weight="600">• Swagger UI (/api/docs)</text>
+    <text x="46" y="246" fill="#475569" font-size="11.5">  Header: Authorization: Bearer &lt;JWT&gt;</text>
+    <rect x="44" y="264" width="262" height="48" rx="6" fill="#FEF2F2" stroke="#FCA5A5"/>
+    <text x="54" y="283" fill="#991B1B" font-size="11" font-weight="700">STRICT BOUNDARY:</text>
+    <text x="54" y="300" fill="#7F1D1D" font-size="11">Never calls MySQL, n8n, Qdrant or Gemini.</text>
+  </g>
+
+  <g filter="url(#card-shadow)">
+    <rect x="370" y="130" width="280" height="198" rx="10" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.6"/>
+    <rect x="370" y="130" width="280" height="36" rx="10" fill="#1D4ED8"/>
+    <rect x="370" y="152" width="280" height="14" fill="#1D4ED8"/>
+    <text x="386" y="153" fill="#FFFFFF" font-size="13.5" font-weight="700">02 · Perimeter Security</text>
+    <text x="386" y="186" fill="#1E293B" font-size="12" font-weight="600">security.middleware.js</text>
+    <text x="386" y="208" fill="#334155" font-size="11.5">• Helmet (secure HTTP headers)</text>
+    <text x="386" y="227" fill="#334155" font-size="11.5">• CORS whitelist (Frontend only)</text>
+    <text x="386" y="246" fill="#334155" font-size="11.5">• Global RateLimiter (120 req/min)</text>
+    <text x="386" y="265" fill="#334155" font-size="11.5">• Login RateLimiter (10 / 15 min)</text>
+    <text x="386" y="284" fill="#334155" font-size="11.5">• RAG RateLimiter (15 req/min)</text>
+    <text x="386" y="303" fill="#334155" font-size="11.5">• JSON body limit: 100kb</text>
+  </g>
+
+  <g filter="url(#card-shadow)">
+    <rect x="700" y="130" width="280" height="198" rx="10" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.6"/>
+    <rect x="700" y="130" width="280" height="36" rx="10" fill="#1D4ED8"/>
+    <rect x="700" y="152" width="280" height="14" fill="#1D4ED8"/>
+    <text x="716" y="153" fill="#FFFFFF" font-size="13.5" font-weight="700">03 · Centralized Router</text>
+    <text x="716" y="186" fill="#1E293B" font-size="12" font-weight="600">src/routers/index.js (/api/v1)</text>
+    <text x="716" y="208" fill="#334155" font-size="11.5">Aggregates all *.router.js:</text>
+    <text x="716" y="227" fill="#334155" font-size="11.5">• auth.router.js (/auth)</text>
+    <text x="716" y="245" fill="#334155" font-size="11.5">• catalog.router.js (/catalogs)</text>
+    <text x="716" y="263" fill="#334155" font-size="11.5">• incident.router.js (/incidents)</text>
+    <text x="716" y="281" fill="#334155" font-size="11.5">• article.router.js (/knowledge)</text>
+    <text x="716" y="299" fill="#334155" font-size="11.5">• aiAssistant &amp; analytics.router.js</text>
+    <text x="716" y="317" fill="#1D4ED8" font-size="11" font-weight="600">Exports 1 MainRouter to app.server.js</text>
+  </g>
+
+  <g filter="url(#card-shadow)">
+    <rect x="1030" y="130" width="280" height="198" rx="10" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.6"/>
+    <rect x="1030" y="130" width="280" height="36" rx="10" fill="#0369A1"/>
+    <rect x="1030" y="152" width="280" height="14" fill="#0369A1"/>
+    <text x="1046" y="153" fill="#FFFFFF" font-size="13.5" font-weight="700">04 · Auth JWT · Roles &amp; Areas</text>
+    <text x="1046" y="186" fill="#1E293B" font-size="12" font-weight="600">auth.middleware.js</text>
+    <text x="1046" y="208" fill="#334155" font-size="11.5">1. authenticate(): verifies JWT &amp;</text>
+    <text x="1046" y="225" fill="#334155" font-size="11.5">   checks users.is_active=1 (→ 401).</text>
+    <text x="1046" y="247" fill="#334155" font-size="11.5">2. authorizeRoles(...): checks role</text>
+    <text x="1046" y="264" fill="#334155" font-size="11.5">   ADMIN/SUPPORT_LEAD/TECH/REQ (→ 403).</text>
+    <text x="1046" y="286" fill="#334155" font-size="11.5">3. authorizeAreas(...): enforces</text>
+    <text x="1046" y="303" fill="#334155" font-size="11.5">   area scope isolation (→ 403).</text>
+  </g>
+
+  <g filter="url(#card-shadow)">
+    <rect x="1360" y="130" width="252" height="198" rx="10" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.6"/>
+    <rect x="1360" y="130" width="252" height="36" rx="10" fill="#0369A1"/>
+    <rect x="1360" y="152" width="252" height="14" fill="#0369A1"/>
+    <text x="1376" y="153" fill="#FFFFFF" font-size="13.5" font-weight="700">05 · Input Validators</text>
+    <text x="1376" y="186" fill="#1E293B" font-size="12" font-weight="600">*.validator.js + validation.mw</text>
+    <text x="1376" y="210" fill="#334155" font-size="11.5">• express-validator per route.</text>
+    <text x="1376" y="230" fill="#334155" font-size="11.5">• Blocks empty description before</text>
+    <text x="1376" y="247" fill="#334155" font-size="11.5">  calling n8n (Test #7).</text>
+    <text x="1376" y="269" fill="#334155" font-size="11.5">• Validates IDs, dates &amp; 1–5 score.</text>
+    <text x="1376" y="295" fill="#DC2626" font-size="11.5" font-weight="600">Failure → 400 ValidationError</text>
+  </g>
+
+  <!-- Row 2 -->
+  <g filter="url(#card-shadow)">
+    <rect x="1360" y="380" width="252" height="198" rx="10" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.6"/>
+    <rect x="1360" y="380" width="252" height="36" rx="10" fill="#2563EB"/>
+    <rect x="1360" y="402" width="252" height="14" fill="#2563EB"/>
+    <text x="1376" y="403" fill="#FFFFFF" font-size="13.5" font-weight="700">06 · Controllers &amp; DTOs</text>
+    <text x="1376" y="436" fill="#1E293B" font-size="12" font-weight="600">*.controller.js (extends Base)</text>
+    <text x="1376" y="458" fill="#334155" font-size="11.5">• Imports DTOs from sibling folder</text>
+    <text x="1376" y="475" fill="#334155" font-size="11.5">  src/dtos/.</text>
+    <text x="1376" y="497" fill="#334155" font-size="11.5">• Maps camelCase ↔ snake_case</text>
+    <text x="1376" y="514" fill="#334155" font-size="11.5">  without leaking internal fields.</text>
+    <text x="1376" y="538" fill="#1D4ED8" font-size="11.5" font-weight="600">• Returns uniform ok/created JSON.</text>
+  </g>
+
+  <g filter="url(#card-shadow)">
+    <rect x="920" y="380" width="360" height="198" rx="10" fill="#FFFFFF" stroke="#6EE7B7" stroke-width="1.6"/>
+    <rect x="920" y="380" width="360" height="36" rx="10" fill="#047857"/>
+    <rect x="920" y="402" width="360" height="14" fill="#047857"/>
+    <text x="936" y="403" fill="#FFFFFF" font-size="13.5" font-weight="700">07 · Services (DI) + Strategies</text>
+    <text x="936" y="436" fill="#1E293B" font-size="12" font-weight="600">*.service.js (extends BaseService)</text>
+    <text x="936" y="458" fill="#334155" font-size="11.5">• Wired via dependency.container.js.</text>
+    <text x="936" y="478" fill="#334155" font-size="11.5">• Business rules, active source check</text>
+    <text x="936" y="495" fill="#334155" font-size="11.5">  (Test #6) &amp; ACID transactions.</text>
+    <rect x="934" y="508" width="332" height="54" rx="6" fill="#ECFDF5" stroke="#6EE7B7"/>
+    <text x="946" y="527" fill="#065F46" font-size="11.5" font-weight="700">src/strategies/ (Strategy Pattern):</text>
+    <text x="946" y="545" fill="#065F46" font-size="11">7 polymorphic AnalyticsStrategy classes (RF06).</text>
+  </g>
+
+  <g filter="url(#card-shadow)">
+    <rect x="480" y="380" width="360" height="198" rx="10" fill="#FFFFFF" stroke="#6EE7B7" stroke-width="1.6"/>
+    <rect x="480" y="380" width="360" height="36" rx="10" fill="#059669"/>
+    <rect x="480" y="402" width="360" height="14" fill="#059669"/>
+    <text x="496" y="403" fill="#FFFFFF" font-size="13.5" font-weight="700">08a · Repositories &amp; Pool</text>
+    <text x="496" y="436" fill="#1E293B" font-size="12" font-weight="600">*.repository.js (extends BaseRepository)</text>
+    <text x="496" y="458" fill="#334155" font-size="11.5">• DatabaseConnection (Singleton mysql2/promise).</text>
+    <text x="496" y="478" fill="#334155" font-size="11.5">• 100% parameterized queries (?).</text>
+    <text x="496" y="498" fill="#334155" font-size="11.5">• Granularity whitelist (daily / weekly).</text>
+    <text x="496" y="518" fill="#334155" font-size="11.5">• Calls Stored Procedures via callProcedure().</text>
+    <text x="496" y="542" fill="#047857" font-size="11.5" font-weight="600">Zero ORM → 100% verifiable SQL (RF06).</text>
+  </g>
+
+  <g filter="url(#card-shadow)">
+    <rect x="30" y="380" width="370" height="198" rx="10" fill="#FFFFFF" stroke="#34D399" stroke-width="1.8"/>
+    <rect x="30" y="380" width="370" height="36" rx="10" fill="#064E3B"/>
+    <rect x="30" y="402" width="370" height="14" fill="#064E3B"/>
+    <text x="48" y="403" fill="#FFFFFF" font-size="13.5" font-weight="700">MySQL 8 · InnoDB (Repo Compose)</text>
+    <text x="48" y="436" fill="#1E293B" font-size="11.5"><tspan font-weight="700">• ddl/schema.sql:</tspan> 6 catalogs + 7 core + indexes</text>
+    <text x="48" y="458" fill="#1E293B" font-size="11.5"><tspan font-weight="700">• ddl/routines.sql:</tspan> 2 Triggers + 3 Stored Proc.</text>
+    <text x="48" y="480" fill="#1E293B" font-size="11.5"><tspan font-weight="700">• dml/seed.sql:</tspan> 150 inc, 25 art, 10 usr, catalogs</text>
+    <text x="48" y="502" fill="#1E293B" font-size="11.5"><tspan font-weight="700">• dql/analytics.sql:</tspan> 7 verifiable KPI queries</text>
+    <text x="48" y="528" fill="#065F46" font-size="11.5" font-weight="600">• Source of truth 1:1 for Qdrant Cloud</text>
+    <text x="48" y="548" fill="#475569" font-size="11">  (Runs alongside backend on sibila-net).</text>
+  </g>
+
+  <!-- Row 3 -->
+  <g filter="url(#card-shadow)">
+    <rect x="880" y="660" width="420" height="190" rx="10" fill="#FFFFFF" stroke="#C4B5FD" stroke-width="1.6"/>
+    <rect x="880" y="660" width="420" height="36" rx="10" fill="#6D28D9"/>
+    <rect x="880" y="682" width="420" height="14" fill="#6D28D9"/>
+    <text x="896" y="683" fill="#FFFFFF" font-size="13.5" font-weight="700">08b · External Adapters (Adapter Pattern)</text>
+    <text x="896" y="716" fill="#1E293B" font-size="12" font-weight="600">• n8nWebhook.adapter.js</text>
+    <text x="896" y="735" fill="#334155" font-size="11.5">  x-sibila-internal-key + 15s timeout (Test #8).</text>
+    <text x="896" y="757" fill="#334155" font-size="11.5">  Triggers Flow 1 (mirror) &amp; Flow 2 (RAG).</text>
+    <text x="896" y="782" fill="#1E293B" font-size="12" font-weight="600">• qdrantSync.adapter.js (Qdrant Cloud Web)</text>
+    <text x="896" y="801" fill="#334155" font-size="11.5">  @qdrant/js-client-rest (HTTPS) · 1:1 audit</text>
+    <text x="896" y="820" fill="#334155" font-size="11.5">  using sync_pending in knowledge_articles.</text>
+  </g>
+
+  <g filter="url(#card-shadow)">
+    <rect x="440" y="660" width="340" height="190" rx="10" fill="#FFFFFF" stroke="#C4B5FD" stroke-width="1.6"/>
+    <rect x="440" y="660" width="340" height="36" rx="10" fill="#7C3AED"/>
+    <rect x="440" y="682" width="340" height="14" fill="#7C3AED"/>
+    <text x="456" y="683" fill="#FFFFFF" font-size="13.5" font-weight="700">n8n Local (1 Container on sibila-net)</text>
+    <text x="456" y="716" fill="#1E293B" font-size="12" font-weight="600">Flow 1 · Knowledge Indexing 1:1 (RF03)</text>
+    <text x="456" y="736" fill="#334155" font-size="11.5">• HTTP Request → Gemini (3072 dims).</text>
+    <text x="456" y="754" fill="#334155" font-size="11.5">• Deterministic upsert (id = article.id).</text>
+    <text x="456" y="780" fill="#1E293B" font-size="12" font-weight="600">Flow 2 · Intelligent RAG (RF04 / RF05)</text>
+    <text x="456" y="800" fill="#334155" font-size="11.5">• Top 3–5 Cosine + configurable threshold.</text>
+    <text x="456" y="818" fill="#334155" font-size="11.5">• No relevant hits → NO_RESULTS.</text>
+  </g>
+
+  <g filter="url(#card-shadow)">
+    <rect x="30" y="660" width="330" height="190" rx="10" fill="#FFFFFF" stroke="#A5B4FC" stroke-width="1.8"/>
+    <rect x="30" y="660" width="330" height="36" rx="10" fill="#4338CA"/>
+    <rect x="30" y="682" width="330" height="14" fill="#4338CA"/>
+    <text x="48" y="683" fill="#FFFFFF" font-size="13.5" font-weight="700">Qdrant Cloud Web + Google Gemini</text>
+    <text x="48" y="716" fill="#1E293B" font-size="12" font-weight="600">• Google Gemini API (HTTPS)</text>
+    <text x="48" y="736" fill="#334155" font-size="11.5">  gemini-embedding-001 (3072 dims)</text>
+    <text x="48" y="754" fill="#334155" font-size="11.5">  + gemini-2.5-flash (fixed System Prompt).</text>
+    <text x="48" y="780" fill="#1E293B" font-size="12" font-weight="600">• Qdrant Cloud Web (0 Containers)</text>
+    <text x="48" y="800" fill="#334155" font-size="11.5">  1:1 mirror of MySQL 8 (Cosine 3072).</text>
+    <text x="48" y="818" fill="#334155" font-size="11.5">  Filter: is_active=true &amp; is_verified=true.</text>
+  </g>
+
+  <!-- Row 4 -->
+  <g filter="url(#card-shadow)">
+    <rect x="30" y="894" width="1582" height="134" rx="10" fill="#FEF2F2" stroke="#F87171" stroke-width="1.6"/>
+    <rect x="30" y="894" width="1582" height="34" rx="10" fill="#B91C1C"/>
+    <rect x="30" y="914" width="1582" height="14" fill="#B91C1C"/>
+    <text x="50" y="916" fill="#FFFFFF" font-size="13.5" font-weight="700">09 · Cross-Cutting Error Handling &amp; Logging (error.middleware.js + error.factory.js + app.logger.js)</text>
+    <text x="50" y="950" fill="#7F1D1D" font-size="12" font-weight="700">Polymorphic AppError Hierarchy:</text>
+    <text x="275" y="950" fill="#1E293B" font-size="12">400 ValidationError | 401 UnauthorizedError | 403 ForbiddenError | 404 NotFoundError | 409 ConflictError | 502/503 ExternalServiceError</text>
+    <text x="50" y="978" fill="#7F1D1D" font-size="12" font-weight="700">Guaranteed Behavior:</text>
+    <text x="275" y="978" fill="#1E293B" font-size="12">Translates technical errors (MySQL ER_DUP_ENTRY, expired JWT, Gemini/n8n failure) to clean JSON with zero stack trace or key leaks.</text>
+    <text x="50" y="1006" fill="#7F1D1D" font-size="12" font-weight="700">RAG Failure (Test #8):</text>
+    <text x="275" y="1006" fill="#1E293B" font-size="12">Updates ai_queries to ERROR catalog status and returns a controlled 503 response to Frontend.</text>
+  </g>
+</svg>

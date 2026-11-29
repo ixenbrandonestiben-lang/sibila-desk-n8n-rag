@@ -1,0 +1,280 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 1280" width="1800" height="1280" font-family="Segoe UI, system-ui, -apple-system, sans-serif">
+  <defs>
+    <filter id="shadow" x="-3%" y="-3%" width="106%" height="108%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0F172A" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#6D28D9"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1800" height="1280" fill="#F8FAFC"/>
+
+  <!-- Header -->
+  <rect x="30" y="22" width="1740" height="74" rx="12" fill="#0F172A"/>
+  <text x="56" y="54" fill="#FFFFFF" font-size="22" font-weight="700">Sibila Desk — Physical Database Model (MySQL 8 · InnoDB · snake_case)</text>
+  <text x="56" y="79" fill="#94A3B8" font-size="13.5">6 Catalog Tables + 7 Core/AI Tables + Triggers &amp; Stored Procedures (ddl/routines.sql) + 1:1 Mirror in Qdrant Cloud Web (3072 dims · Cosine)</text>
+
+  <!-- Zone Banners -->
+  <rect x="30" y="112" width="380" height="30" rx="6" fill="#DBEAFE"/>
+  <text x="220" y="132" text-anchor="middle" fill="#1E40AF" font-size="13" font-weight="700">ZONE 1 · CATALOG TABLES (6)</text>
+
+  <rect x="520" y="112" width="560" height="30" rx="6" fill="#D1FAE5"/>
+  <text x="800" y="132" text-anchor="middle" fill="#065F46" font-size="13" font-weight="700">ZONE 2 · CORE OPERATIONS &amp; KNOWLEDGE (3)</text>
+
+  <rect x="1190" y="112" width="580" height="30" rx="6" fill="#EDE9FE"/>
+  <text x="1480" y="132" text-anchor="middle" fill="#5B21B6" font-size="13" font-weight="700">ZONE 3 · RAG ASSIST, SOURCES &amp; RATINGS (4)</text>
+
+  <!-- ==================== CONNECTIONS ==================== -->
+  <path d="M 380 215 L 445 215 L 445 225 L 540 225" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="415" y="208" fill="#334155" font-size="11" font-weight="600">1:N</text>
+
+  <path d="M 380 375 L 460 375 L 460 250 L 540 250" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="415" y="368" fill="#334155" font-size="11" font-weight="600">1:N</text>
+
+  <path d="M 380 535 L 470 535 L 470 495 L 540 495" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="415" y="528" fill="#334155" font-size="11" font-weight="600">1:N</text>
+
+  <path d="M 380 555 L 450 555 L 450 845 L 540 845" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="408" y="572" fill="#334155" font-size="11" font-weight="600">1:N</text>
+
+  <path d="M 380 695 L 485 695 L 485 555 L 540 555" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="415" y="688" fill="#334155" font-size="11" font-weight="600">1:N</text>
+
+  <path d="M 380 855 L 500 855 L 500 525 L 540 525" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="415" y="848" fill="#334155" font-size="11" font-weight="600">1:N</text>
+
+  <path d="M 760 362 L 760 400" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="770" y="386" fill="#334155" font-size="11" font-weight="600">1:N</text>
+
+  <path d="M 380 1015 L 1140 1015 L 1140 285 L 1210 285" fill="none" stroke="#475569" stroke-width="1.8" stroke-dasharray="6,3" marker-end="url(#arrow)"/>
+  <text x="415" y="1008" fill="#334155" font-size="11" font-weight="600">1:N</text>
+
+  <path d="M 980 230 L 1210 230" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="1085" y="222" fill="#334155" font-size="11" font-weight="600">1:N</text>
+
+  <path d="M 980 465 L 1110 465 L 1110 258 L 1210 258" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="1040" y="457" fill="#334155" font-size="11" font-weight="600">1:N</text>
+
+  <path d="M 1480 342 L 1480 390" fill="none" stroke="#6D28D9" stroke-width="2" marker-end="url(#arrow-purple)"/>
+  <text x="1490" y="370" fill="#5B21B6" font-size="11" font-weight="700">1:1 (UQ)</text>
+
+  <path d="M 1480 592 L 1480 640" fill="none" stroke="#6D28D9" stroke-width="2" marker-end="url(#arrow-purple)"/>
+  <text x="1490" y="620" fill="#5B21B6" font-size="11" font-weight="700">1:N</text>
+
+  <path d="M 980 790 L 1165 790 L 1165 745 L 1210 745" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="1065" y="782" fill="#334155" font-size="11" font-weight="600">1:N (Strict FK)</text>
+
+  <path d="M 1480 806 L 1480 854" fill="none" stroke="#6D28D9" stroke-width="2" marker-end="url(#arrow-purple)"/>
+  <text x="1490" y="834" fill="#5B21B6" font-size="11" font-weight="700">1:1 (UQ)</text>
+
+  <path d="M 980 185 L 1170 185 L 1170 165 L 1760 165 L 1760 950 L 1720 950" fill="none" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+  <text x="1450" y="158" fill="#64748B" font-size="11" font-weight="600">users (1:N) → ratings</text>
+
+  <!-- ==================== ZONE 1: 6 CATALOG TABLES ==================== -->
+  <g filter="url(#shadow)">
+    <rect x="40" y="160" width="340" height="128" rx="8" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.5"/>
+    <path d="M 40 168 Q 40 160 48 160 L 372 160 Q 380 160 380 168 L 380 192 L 40 192 Z" fill="#1D4ED8"/>
+    <text x="54" y="181" fill="#FFFFFF" font-size="13.5" font-weight="700">areas (Catalog)</text>
+    <text x="54" y="210" fill="#1E293B" font-size="12"><tspan font-weight="700" fill="#B45309">PK</tspan> id · BIGINT UNSIGNED AI</text>
+    <text x="54" y="228" fill="#1E293B" font-size="12"><tspan font-weight="700" fill="#0369A1">UQ</tspan> code · VARCHAR(40)</text>
+    <text x="54" y="246" fill="#1E293B" font-size="12">    name, description</text>
+    <text x="54" y="264" fill="#1E293B" font-size="12">    is_active · TINYINT(1) DEFAULT 1</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="40" y="310" width="340" height="128" rx="8" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.5"/>
+    <path d="M 40 318 Q 40 310 48 310 L 372 310 Q 380 310 380 318 L 380 342 L 40 342 Z" fill="#1D4ED8"/>
+    <text x="54" y="331" fill="#FFFFFF" font-size="13.5" font-weight="700">roles (Catalog · 4 seed)</text>
+    <text x="54" y="360" fill="#1E293B" font-size="12"><tspan font-weight="700" fill="#B45309">PK</tspan> id · BIGINT UNSIGNED AI</text>
+    <text x="54" y="378" fill="#1E293B" font-size="12"><tspan font-weight="700" fill="#0369A1">UQ</tspan> code · ADMIN | SUPPORT_LEAD | TECH | REQ</text>
+    <text x="54" y="396" fill="#1E293B" font-size="12">    name, description</text>
+    <text x="54" y="414" fill="#1E293B" font-size="12">    is_active · TINYINT(1) DEFAULT 1</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="40" y="460" width="340" height="128" rx="8" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.5"/>
+    <path d="M 40 468 Q 40 460 48 460 L 372 460 Q 380 460 380 468 L 380 492 L 40 492 Z" fill="#1D4ED8"/>
+    <text x="54" y="481" fill="#FFFFFF" font-size="13.5" font-weight="700">categories (Catalog · 5 seed)</text>
+    <text x="54" y="510" fill="#1E293B" font-size="12"><tspan font-weight="700" fill="#B45309">PK</tspan> id · BIGINT UNSIGNED AI</text>
+    <text x="54" y="528" fill="#1E293B" font-size="12"><tspan font-weight="700" fill="#0369A1">UQ</tspan> code · VARCHAR(40)</text>
+    <text x="54" y="546" fill="#1E293B" font-size="12">    name, description</text>
+    <text x="54" y="564" fill="#1E293B" font-size="12">    is_active · TINYINT(1) DEFAULT 1</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="40" y="610" width="340" height="136" rx="8" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.5"/>
+    <path d="M 40 618 Q 40 610 48 610 L 372 610 Q 380 610 380 618 L 380 642 L 40 642 Z" fill="#1D4ED8"/>
+    <text x="54" y="631" fill="#FFFFFF" font-size="13.5" font-weight="700">incident_statuses (Catalog · 4 seed)</text>
+    <text x="54" y="660" fill="#1E293B" font-size="12"><tspan font-weight="700" fill="#B45309">PK</tspan> id · BIGINT UNSIGNED AI</text>
+    <text x="54" y="678" fill="#1E293B" font-size="12"><tspan font-weight="700" fill="#0369A1">UQ</tspan> code · OPEN|IN_PROGRESS|RESOLVED|CLOSED</text>
+    <text x="54" y="696" fill="#1E293B" font-size="12">    name, description</text>
+    <text x="54" y="714" fill="#1E293B" font-size="12">    is_final · TINYINT(1) (Trigger rule)</text>
+    <text x="54" y="732" fill="#1E293B" font-size="12">    sort_order · TINYINT</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="40" y="770" width="340" height="136" rx="8" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.5"/>
+    <path d="M 40 778 Q 40 770 48 770 L 372 770 Q 380 770 380 778 L 380 802 L 40 802 Z" fill="#1D4ED8"/>
+    <text x="54" y="791" fill="#FFFFFF" font-size="13.5" font-weight="700">priority_levels (Catalog · 4 seed)</text>
+    <text x="54" y="820" fill="#1E293B" font-size="12"><tspan font-weight="700" fill="#B45309">PK</tspan> id · BIGINT UNSIGNED AI</text>
+    <text x="54" y="838" fill="#1E293B" font-size="12"><tspan font-weight="700" fill="#0369A1">UQ</tspan> code · LOW | MEDIUM | HIGH | CRITICAL</text>
+    <text x="54" y="856" fill="#1E293B" font-size="12">    name, description</text>
+    <text x="54" y="874" fill="#1E293B" font-size="12">    weight · TINYINT (1..4)</text>
+    <text x="54" y="892" fill="#1E293B" font-size="12">    sla_hours · INT</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="40" y="930" width="340" height="128" rx="8" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.5"/>
+    <path d="M 40 938 Q 40 930 48 930 L 372 930 Q 380 930 380 938 L 380 962 L 40 962 Z" fill="#1D4ED8"/>
+    <text x="54" y="951" fill="#FFFFFF" font-size="13.5" font-weight="700">ai_query_statuses (Catalog · 4 seed)</text>
+    <text x="54" y="980" fill="#1E293B" font-size="12"><tspan font-weight="700" fill="#B45309">PK</tspan> id · BIGINT UNSIGNED AI</text>
+    <text x="54" y="998" fill="#1E293B" font-size="12"><tspan font-weight="700" fill="#0369A1">UQ</tspan> code · PENDING|ANSWERED|NO_RES.|ERROR</text>
+    <text x="54" y="1016" fill="#1E293B" font-size="12">    name · VARCHAR(60)</text>
+    <text x="54" y="1034" fill="#1E293B" font-size="12">    description · VARCHAR(200)</text>
+  </g>
+
+  <!-- ==================== ZONE 2: CORE TABLES ==================== -->
+  <g filter="url(#shadow)">
+    <rect x="540" y="160" width="440" height="202" rx="8" fill="#FFFFFF" stroke="#6EE7B7" stroke-width="1.5"/>
+    <path d="M 540 168 Q 540 160 548 160 L 972 160 Q 980 160 980 168 L 980 192 L 540 192 Z" fill="#047857"/>
+    <text x="556" y="181" fill="#FFFFFF" font-size="13.5" font-weight="700">users (10 seed · Auth JWT)</text>
+    <text x="556" y="210" fill="#1E293B" font-size="12"><tspan font-weight="700" fill="#B45309">PK</tspan> id · BIGINT UNSIGNED AI</text>
+    <text x="556" y="228" fill="#1E293B" font-size="12">    full_name · VARCHAR(120) NOT NULL</text>
+    <text x="556" y="246" fill="#1E293B" font-size="12"><tspan font-weight="700" fill="#0369A1">UQ</tspan> email · VARCHAR(160) NOT NULL</text>
+    <text x="556" y="264" fill="#1E293B" font-size="12">    password_hash · VARCHAR(255) (bcrypt)</text>
+    <text x="556" y="282" fill="#1E293B" font-size="12"><tspan font-weight="700" fill="#047857">FK</tspan> area_id → areas.id</text>
+    <text x="556" y="300" fill="#1E293B" font-size="12"><tspan font-weight="700" fill="#047857">FK</tspan> role_id → roles.id</text>
+    <text x="556" y="318" fill="#1E293B" font-size="12">    is_active · TINYINT(1) DEFAULT 1</text>
+    <text x="556" y="336" fill="#1E293B" font-size="12">    created_at · DATETIME DEFAULT NOW()</text>
+    <text x="556" y="354" fill="#64748B" font-size="11">IDX: idx_users_area_role (area_id, role_id, is_active)</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="540" y="402" width="440" height="254" rx="8" fill="#FFFFFF" stroke="#6EE7B7" stroke-width="1.5"/>
+    <path d="M 540 410 Q 540 402 548 402 L 972 402 Q 980 402 980 410 L 980 434 L 540 434 Z" fill="#047857"/>
+    <text x="556" y="423" fill="#FFFFFF" font-size="13.5" font-weight="700">incidents (150 historical seed · RF01/RF06)</text>
+    <text x="556" y="452" fill="#1E293B" font-size="12"><tspan font-weight="700" fill="#B45309">PK</tspan> id · BIGINT UNSIGNED AI</text>
+    <text x="556" y="470" fill="#1E293B" font-size="12">    title · VARCHAR(180) NOT NULL</text>
+    <text x="556" y="488" fill="#1E293B" font-size="12">    description · TEXT NOT NULL</text>
+    <text x="556" y="506" fill="#1E293B" font-size="12"><tspan font-weight="700" fill="#047857">FK</tspan> category_id → categories.id</text>
+    <text x="556" y="524" fill="#1E293B" font-size="12"><tspan font-weight="700" fill="#047857">FK</tspan> priority_id → priority_levels.id</text>
+    <text x="556" y="542" fill="#1E293B" font-size="12"><tspan font-weight="700" fill="#047857">FK</tspan> status_id → incident_statuses.id</text>
+    <text x="556" y="560" fill="#1E293B" font-size="12"><tspan font-weight="700" fill="#047857">FK</tspan> user_id → users.id</text>
+    <text x="556" y="578" fill="#1E293B" font-size="12">    created_at · DATETIME, updated_at · DATETIME</text>
+    <text x="556" y="596" fill="#1E293B" font-size="12"><tspan font-weight="700" fill="#B45309">CHK</tspan> resolved_at · DATETIME NULL (&gt;= created_at)</text>
+    <text x="556" y="618" fill="#64748B" font-size="11">IDX: (created_at, category_id) | (status_id, category_id, resolved_at)</text>
+    <text x="556" y="636" fill="#B45309" font-size="11" font-weight="600">TRIGGER: trg_incidents_before_update_status</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="540" y="698" width="440" height="270" rx="8" fill="#FFFFFF" stroke="#6EE7B7" stroke-width="1.5"/>
+    <path d="M 540 706 Q 540 698 548 698 L 972 698 Q 980 698 980 706 L 980 730 L 540 730 Z" fill="#047857"/>
+    <text x="556" y="719" fill="#FFFFFF" font-size="13.5" font-weight="700">knowledge_articles (25 seed · Qdrant 1:1 Mirror)</text>
+    <text x="556" y="748" fill="#1E293B" font-size="12"><tspan font-weight="700" fill="#B45309">PK</tspan> id · BIGINT UNSIGNED AI (same point.id in Qdrant)</text>
+    <text x="556" y="766" fill="#1E293B" font-size="12">    title · VARCHAR(180) NOT NULL</text>
+    <text x="556" y="784" fill="#1E293B" font-size="12">    problem · TEXT NOT NULL</text>
+    <text x="556" y="802" fill="#1E293B" font-size="12">    symptoms · TEXT NOT NULL</text>
+    <text x="556" y="820" fill="#1E293B" font-size="12">    cause · TEXT NOT NULL</text>
+    <text x="556" y="838" fill="#1E293B" font-size="12">    solution · TEXT NOT NULL</text>
+    <text x="556" y="856" fill="#1E293B" font-size="12"><tspan font-weight="700" fill="#047857">FK</tspan> category_id → categories.id</text>
+    <text x="556" y="874" fill="#1E293B" font-size="12">    is_active · TINYINT(1), is_verified · TINYINT(1)</text>
+    <text x="556" y="892" fill="#1E293B" font-size="12">    sync_pending · TINYINT(1) DEFAULT 1</text>
+    <text x="556" y="910" fill="#1E293B" font-size="12">    created_at · DATETIME, updated_at · DATETIME</text>
+    <text x="556" y="932" fill="#64748B" font-size="11">IDX: idx_articles_active_verified (is_active, is_verified, category_id)</text>
+    <text x="556" y="950" fill="#B45309" font-size="11" font-weight="600">TRIGGER: trg_articles_before_update_sync</text>
+  </g>
+
+  <!-- ==================== ZONE 3: RAG ASSIST ==================== -->
+  <g filter="url(#shadow)">
+    <rect x="1210" y="180" width="500" height="162" rx="8" fill="#FFFFFF" stroke="#C4B5FD" stroke-width="1.5"/>
+    <path d="M 1210 188 Q 1210 180 1218 180 L 1702 180 Q 1710 180 1710 188 L 1710 212 L 1210 212 Z" fill="#6D28D9"/>
+    <text x="1226" y="201" fill="#FFFFFF" font-size="13.5" font-weight="700">ai_queries (RF05 / RF08)</text>
+    <text x="1226" y="230" fill="#1E293B" font-size="12"><tspan font-weight="700" fill="#B45309">PK</tspan> id · BIGINT UNSIGNED AI</text>
+    <text x="1226" y="248" fill="#1E293B" font-size="12"><tspan font-weight="700" fill="#6D28D9">FK</tspan> incident_id → incidents.id</text>
+    <text x="1226" y="266" fill="#1E293B" font-size="12"><tspan font-weight="700" fill="#6D28D9">FK</tspan> user_id → users.id</text>
+    <text x="1226" y="284" fill="#1E293B" font-size="12"><tspan font-weight="700" fill="#6D28D9">FK</tspan> ai_status_id → ai_query_statuses.id</text>
+    <text x="1226" y="302" fill="#1E293B" font-size="12">    question · TEXT NOT NULL, created_at · DATETIME</text>
+    <text x="1226" y="324" fill="#64748B" font-size="11">IDX: idx_ai_queries_incident_date (incident_id, created_at)</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="1210" y="392" width="500" height="200" rx="8" fill="#FFFFFF" stroke="#C4B5FD" stroke-width="1.5"/>
+    <path d="M 1210 400 Q 1210 392 1218 392 L 1702 392 Q 1710 392 1710 400 L 1710 424 L 1210 424 Z" fill="#6D28D9"/>
+    <text x="1226" y="413" fill="#FFFFFF" font-size="13.5" font-weight="700">ai_responses (RF05 / RF08)</text>
+    <text x="1226" y="442" fill="#1E293B" font-size="12"><tspan font-weight="700" fill="#B45309">PK</tspan> id · BIGINT UNSIGNED AI</text>
+    <text x="1226" y="460" fill="#1E293B" font-size="12"><tspan font-weight="700" fill="#0369A1">UQ</tspan> <tspan font-weight="700" fill="#6D28D9">FK</tspan> query_id → ai_queries.id</text>
+    <text x="1226" y="478" fill="#1E293B" font-size="12">    response_text · LONGTEXT NOT NULL</text>
+    <text x="1226" y="496" fill="#1E293B" font-size="12">    steps_json · JSON NOT NULL</text>
+    <text x="1226" y="514" fill="#1E293B" font-size="12">    applied_threshold · DECIMAL(4,3) (Cosine)</text>
+    <text x="1226" y="532" fill="#1E293B" font-size="12">    model_used · VARCHAR(80) (Gemini)</text>
+    <text x="1226" y="550" fill="#1E293B" font-size="12">    created_at · DATETIME DEFAULT NOW()</text>
+    <text x="1226" y="572" fill="#0F766E" font-size="11" font-weight="600">SP: sp_close_ai_query(...) atomic closure</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="1210" y="642" width="500" height="164" rx="8" fill="#FFFFFF" stroke="#C4B5FD" stroke-width="1.5"/>
+    <path d="M 1210 650 Q 1210 642 1218 642 L 1702 642 Q 1710 642 1710 650 L 1710 674 L 1210 674 Z" fill="#6D28D9"/>
+    <text x="1226" y="663" fill="#FFFFFF" font-size="13.5" font-weight="700">response_sources (RAG Traceability)</text>
+    <text x="1226" y="692" fill="#1E293B" font-size="12"><tspan font-weight="700" fill="#B45309">PK</tspan> id · BIGINT UNSIGNED AI</text>
+    <text x="1226" y="710" fill="#1E293B" font-size="12"><tspan font-weight="700" fill="#6D28D9">FK</tspan> response_id → ai_responses.id</text>
+    <text x="1226" y="728" fill="#1E293B" font-size="12"><tspan font-weight="700" fill="#6D28D9">FK</tspan> article_id → knowledge_articles.id</text>
+    <text x="1226" y="746" fill="#1E293B" font-size="12">    similarity_score · DECIMAL(5,4) NOT NULL</text>
+    <text x="1226" y="764" fill="#1E293B" font-size="12"><tspan font-weight="700" fill="#0369A1">UQ</tspan> uq_response_article (response_id, article_id)</text>
+    <text x="1226" y="786" fill="#64748B" font-size="11">Ensures every cited source exists and is active in MySQL</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="1210" y="856" width="500" height="178" rx="8" fill="#FFFFFF" stroke="#C4B5FD" stroke-width="1.5"/>
+    <path d="M 1210 864 Q 1210 856 1218 856 L 1702 856 Q 1710 856 1710 864 L 1710 888 L 1210 888 Z" fill="#6D28D9"/>
+    <text x="1226" y="877" fill="#FFFFFF" font-size="13.5" font-weight="700">ratings (RF08 · Test #10)</text>
+    <text x="1226" y="906" fill="#1E293B" font-size="12"><tspan font-weight="700" fill="#B45309">PK</tspan> id · BIGINT UNSIGNED AI</text>
+    <text x="1226" y="924" fill="#1E293B" font-size="12"><tspan font-weight="700" fill="#0369A1">UQ</tspan> <tspan font-weight="700" fill="#6D28D9">FK</tspan> response_id → ai_responses.id</text>
+    <text x="1226" y="942" fill="#1E293B" font-size="12"><tspan font-weight="700" fill="#6D28D9">FK</tspan> user_id → users.id</text>
+    <text x="1226" y="960" fill="#1E293B" font-size="12"><tspan font-weight="700" fill="#B45309">CHK</tspan> score · TINYINT NOT NULL (BETWEEN 1 AND 5)</text>
+    <text x="1226" y="978" fill="#1E293B" font-size="12">    comment · TEXT NULL, created_at · DATETIME</text>
+    <text x="1226" y="1000" fill="#64748B" font-size="11">1 rating per AI response; measures real usefulness</text>
+  </g>
+
+  <!-- ==================== BOTTOM STRIP: TRIGGERS, SPs & QDRANT CLOUD ==================== -->
+  <g filter="url(#shadow)">
+    <rect x="40" y="1085" width="540" height="162" rx="10" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.5"/>
+    <rect x="40" y="1085" width="540" height="34" rx="10" fill="#B45309"/>
+    <rect x="40" y="1105" width="540" height="14" fill="#B45309"/>
+    <text x="58" y="1107" fill="#FFFFFF" font-size="13.5" font-weight="700">Required Triggers (database/ddl/routines.sql)</text>
+    <text x="58" y="1142" fill="#78350F" font-size="12" font-weight="700">1. trg_incidents_before_update_status</text>
+    <text x="58" y="1160" fill="#451A03" font-size="11.5">   • Sets NEW.resolved_at = NOW() when moving to is_final = 1.</text>
+    <text x="58" y="1177" fill="#451A03" font-size="11.5">   • Clears resolved_at = NULL if incident is reopened.</text>
+    <text x="58" y="1202" fill="#78350F" font-size="12" font-weight="700">2. trg_articles_before_update_sync</text>
+    <text x="58" y="1220" fill="#451A03" font-size="11.5">   • Sets sync_pending = 1 &amp; updated_at = NOW() on article changes.</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="610" y="1085" width="560" height="162" rx="10" fill="#F0FDFA" stroke="#14B8A6" stroke-width="1.5"/>
+    <rect x="610" y="1085" width="560" height="34" rx="10" fill="#0F766E"/>
+    <rect x="610" y="1105" width="560" height="14" fill="#0F766E"/>
+    <text x="628" y="1107" fill="#FFFFFF" font-size="13.5" font-weight="700">Performance Stored Procedures (database/ddl/routines.sql)</text>
+    <text x="628" y="1142" fill="#134E4A" font-size="12" font-weight="700">1. sp_get_analytics_summary(start, end, cat_id, prio_id, gran)</text>
+    <text x="628" y="1160" fill="#115E59" font-size="11.5">   • Consolidates 7 KPIs into 1 call using composite indexes.</text>
+    <text x="628" y="1184" fill="#134E4A" font-size="12" font-weight="700">2. sp_close_ai_query(query_id, status_code, text, steps, thr, model)</text>
+    <text x="628" y="1202" fill="#115E59" font-size="11.5">   • Atomic transaction updating ai_queries &amp; inserting ai_responses.</text>
+    <text x="628" y="1224" fill="#134E4A" font-size="12" font-weight="700">3. sp_mark_article_synced(article_id)</text>
+    <text x="628" y="1240" fill="#115E59" font-size="11.5">   • Sets sync_pending = 0 after Qdrant Cloud upsert succeeds.</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="1200" y="1085" width="570" height="162" rx="10" fill="#EEF2FF" stroke="#6366F1" stroke-width="1.5"/>
+    <rect x="1200" y="1085" width="570" height="34" rx="10" fill="#4338CA"/>
+    <rect x="1200" y="1105" width="570" height="14" fill="#4338CA"/>
+    <text x="1218" y="1107" fill="#FFFFFF" font-size="13.5" font-weight="700">1:1 Vector Mirror in Qdrant Cloud Web (0 Containers)</text>
+    <text x="1218" y="1142" fill="#312E81" font-size="12" font-weight="700">Collection: sibila_knowledge_articles (3072 dims · Cosine)</text>
+    <text x="1218" y="1162" fill="#3730A3" font-size="11.5">• point.id === knowledge_articles.id (zero duplicates possible).</text>
+    <text x="1218" y="1181" fill="#3730A3" font-size="11.5">• Mirror payload: title, problem, symptoms, cause, solution, is_active, is_verified.</text>
+    <text x="1218" y="1200" fill="#3730A3" font-size="11.5">• Embeddings: Google Gemini (gemini-embedding-001 · 3072 dims).</text>
+    <text x="1218" y="1219" fill="#3730A3" font-size="11.5">• RAG search strict filter: is_active == true AND is_verified == true.</text>
+  </g>
+</svg>

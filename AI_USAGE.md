@@ -1,10 +1,10 @@
 # AI_USAGE — Registro de Tutoría Técnica y Trazabilidad de Uso de IA
 
 > **Proyecto:** Sibila Desk — Plataforma de Gestión de Incidentes TI, Analítica SQL Real y Asistencia Técnica RAG  
-> **Repositorio:** `[sibila-desk-backend | sibila-desk-frontend | sibila-desk-n8n-rag]`  
-> **Versión SemVer:** `v1.0.0` *(actualizar según hito: `v0.1.0` / `v0.2.0` / `v1.0.0`)*  
-> **Equipo:** `[Nombre Dev 1 - Líder]` · `[Nombre Dev 2]` · `[Nombre Dev 3]`  
-> **Última actualización:** `[AAAA-MM-DD]`
+> **Repositorio:** `sibila-desk-n8n-rag`  
+> **Versión SemVer:** `v1.0.0`  
+> **Equipo:** `Dev 1 (Líder)` · `Dev 2` · `Dev 3 (ixenbrandonestiben-lang)`  
+> **Última actualización:** `2026-11-28`
 
 ---
 
@@ -56,9 +56,9 @@ El diseño definitivo del sistema, la toma de decisiones de ingeniería, la impl
 ### 4.3 Dev 3 (n8n Local, Qdrant Cloud Web, Gemini RAG & QA)
 | Archivo / Módulo | Tipo de Apoyo Recibido | Validación Humana Ejecutada | PR / Commit de Referencia |
 |---|---|---|---|
-| `[Ej. workflows/02-rag-intelligent-assist.json]` | `[Revisión de System Prompt y manejo NO_RESULTS/ERROR]` | `[Ejecución de Pruebas #1, #2, #3, #6, #8]` | `[PR #X / hash]` |
-| `[Ej. qdrant/qdrantReplica.auditor.js]` | `[Validación de índices payload Cosine 3072]` | `[Verificación 1:1 con npm run verify:replica]` | `[PR #X / hash]` |
-| `[Agregar fila]` | `[...]` | `[...]` | `[...]` |
+| `docker-compose.yml` & `qdrant/*.js` | Revisión de arquitectura POO (`QdrantConfig`, `QdrantCollectionManager`, `QdrantReplicaAuditor`) y red externa `sibila-net` | Validación de sintaxis Node 20 (`node --check`) y pruebas `npm run setup:qdrant` hacia Qdrant Cloud Web (`3072` dims `Cosine`, 5 índices) | `d6a48a0`, `2f612e8` (`feature/us-11-n8n-qdrant-setup`) |
+| `prompts/system-prompt-sibila-rag.md` & `workflows/*.json` | Revisión de System Prompt anti-alucinación (0 emojis), nodos `HTTP Request` Gemini/Qdrant y manejo `NO_RESULTS`/`503` | Pruebas unitarias de lógica sobre todos los nodos JS de Flow 1 (5/5) y Flow 2 (5/5) + validación de cero secretos en JSON | `2a4c4ae`, `a6747c1`, `29af26b` (`feature/us-12-gemini-rag`) |
+| `docs/diagrams/*.svg`, `docs/functional-tests-report.md`, `docs/data-analysis-report.md`, `docs/final-presentation.md` | Estructuración de entregables de QA (10 pruebas), 7 KPIs SQL y guion de presentación Obsidian Oracle | Verificación XML/SVG (6/6), cobertura 10/10 pruebas, 7/7 KPIs SQL, 0 emojis y auditoría GitFlow/SemVer | `8e78f28..43fc845`, `e3c5b32`, `8ee9606` (`US-10`, `US-15`) |
 
 ---
 
@@ -81,7 +81,7 @@ Lista de decisiones arquitectónicas donde el equipo definió o corrigió el rum
 
 - [ ] Todas las consultas de Swagger (`/api/docs` con `Bearer JWT`) fueron probadas manualmente por el equipo.
 - [ ] Los 7 KPIs del Dashboard SVG coinciden al 100% con las consultas reales de `database/dql/analytics.sql`.
-- [ ] La réplica `knowledge_articles` ↔ `sibila_knowledge_articles` (`3072` dims `Cosine`) fue auditada 1:1 con `npm run verify:replica`.
+- [ ] La réplica `knowledge_articles` <-> `sibila_knowledge_articles` (`3072` dims `Cosine`) fue auditada 1:1 con `npm run verify:replica`.
 - [ ] Las 10 pruebas funcionales obligatorias fueron ejecutadas y documentadas en `docs/functional-tests-report.md`.
 - [ ] `.env` quedó fuera de Git; `.env.example` y `workflows/*.json` están libres de claves, tokens y contraseñas.
 - [ ] El historial de commits y PRs en `develop` y `main` refleja trabajo progresivo e individual de los 3 desarrolladores.

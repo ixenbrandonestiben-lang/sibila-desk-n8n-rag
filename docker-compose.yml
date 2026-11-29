@@ -1,0 +1,32 @@
+services:
+  n8n:
+    image: n8nio/n8n:latest
+    container_name: sibila-n8n
+    restart: unless-stopped
+    ports:
+      - "${N8N_PORT:-5678}:5678"
+    environment:
+      - N8N_HOST=${N8N_HOST:-localhost}
+      - N8N_PORT=5678
+      - N8N_PROTOCOL=${N8N_PROTOCOL:-http}
+      - GENERIC_TIMEZONE=${N8N_TIMEZONE:-America/Bogota}
+      - TZ=${N8N_TIMEZONE:-America/Bogota}
+      - N8N_ENCRYPTION_KEY=${N8N_ENCRYPTION_KEY:-}
+      - N8N_BLOCK_ENV_ACCESS_IN_NODE=false
+      - QDRANT_URL=${QDRANT_URL:-}
+      - QDRANT_API_KEY=${QDRANT_API_KEY:-}
+      - QDRANT_COLLECTION=${QDRANT_COLLECTION:-sibila_knowledge_articles}
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+      - SIBILA_INTERNAL_KEY=${SIBILA_INTERNAL_KEY:-}
+      - RAG_SIMILARITY_THRESHOLD=${RAG_SIMILARITY_THRESHOLD:-0.72}
+    volumes:
+      - n8n_data:/home/node/.n8n
+    networks:
+      - sibila-net
+
+volumes:
+  n8n_data:
+
+networks:
+  sibila-net:
+    external: true
