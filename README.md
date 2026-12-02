@@ -3,7 +3,20 @@
 > **Versión SemVer:** `v1.0.1-rc.1`  
 > *Soporte IT fundamentado en datos reales y conocimiento verificado.* — *Verified Knowledge. Grounded IT Support.*
 
-Repositorio hermano de **Sibila Desk** dedicado a la orquestación de flujos **n8n local** (Docker), administración y auditoría de la réplica vectorial 1:1 en **Qdrant Cloud Web** (`3072` dims · `Cosine`), integración con **Google Gemini** (`gemini-embedding-001` y `gemini-2.5-flash`) y documentación transversal de QA, analítica SQL y diagramas oficiales del sistema.
+Repositorio hermano de **Sibila Desk** dedicado a la orquestación de flujos **n8n** (Docker local y despliegue en producción), administración y auditoría de la réplica vectorial 1:1 en **Qdrant Cloud Web** (`3072` dims · `Cosine`), integración con **Google Gemini** (`gemini-embedding-001` y `gemini-2.5-flash`) y documentación transversal de QA, analítica SQL y diagramas oficiales del sistema.
+
+---
+
+## Acceso en Producción (Railway + Qdrant Cloud)
+
+La plataforma completa se encuentra desplegada y operativa en producción (sin necesidad de levantar servidores locales):
+
+| Servicio | URL Pública | Descripción |
+|---|---|---|
+| **Aplicación Web (Frontend)** | https://sibila-frontend-production-befe5b45.up.railway.app | Acceso principal para usuarios, incidentes, dashboard analítico, base de conocimiento y asistente IA |
+| **API Backend (Health)** | https://sibila-backend-production.up.railway.app/api/v1/health | Verificación de estado y versión del servidor Express 5 |
+| **Documentación Swagger** | https://sibila-backend-production.up.railway.app/api/docs | Especificación OpenAPI 3.0 interactiva de los endpoints |
+| **Orquestador n8n** | https://sibila-n8n-production.up.railway.app | Flujos productivos de indexación vectorial (Flow 1) y asistencia RAG (Flow 2) |
 
 ---
 
