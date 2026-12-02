@@ -133,3 +133,12 @@ sibila-desk-n8n-rag/
 - **Ramas GitFlow:** `main` (producción), `develop` (integración), `feature/us-XX-<slug>`, `fix/<scope>-<slug>`, `release/vX.Y.Z[-rc.N]`.
 - **Versionamiento:** SemVer 2.0.0 (`v0.1.0` -> `v0.2.0` -> `v1.0.0` -> `v1.0.1-rc.1`).
 - **Seguridad:** Ningún secreto, API key o archivo `.env` debe incluirse en commits ni en los archivos `workflows/*.json`.
+
+---
+
+## Enlaces de Acceso Rápido en Producción (Railway)
+
+- **Aplicación Web (Frontend):** https://sibila-frontend-production-befe5b45.up.railway.app
+- **API Backend (Health):** https://sibila-backend-production.up.railway.app/api/v1/health
+- **Documentación Swagger:** https://sibila-backend-production.up.railway.app/api/docs
+- **Orquestador n8n:** https://sibila-n8n-production.up.railway.app
