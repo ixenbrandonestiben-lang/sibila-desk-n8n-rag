@@ -199,13 +199,13 @@ ORDER BY p.weight DESC;
 
 | KPI | Indicador | Valor MySQL 8 (`dql/analytics.sql`) | Valor Dashboard SVG (`/pages/dashboard.html`) | Coincidencia 100% |
 |---|---|---|---|---|
-| **KPI 1** | Total de incidentes (dataset semilla completo) | `[Completar tras ejecutar SQL: esperado 150]` | `[Completar desde KpiCardComponent]` | `[ ] Verificado` |
-| **KPI 2** | Frecuencia y % por las 5 categorias | `[Completar tabla SQL]` | `[Completar desde Bar/Donut SVG]` | `[ ] Verificado` |
-| **KPI 3** | Puntos de tendencia (`daily` / `weekly`) | `[Completar serie SQL]` | `[Completar desde LineChart SVG]` | `[ ] Verificado` |
-| **KPI 4** | Tasa de resolucion (%) | `[Completar % SQL]` | `[Completar desde KpiCardComponent]` | `[ ] Verificado` |
-| **KPI 5** | Tiempo promedio de resolucion por categoria (h) | `[Completar horas SQL]` | `[Completar desde BarChart SVG]` | `[ ] Verificado` |
-| **KPI 6** | Categoria mas recurrente | `[Completar categoria SQL]` | `[Completar desde KpiCardComponent]` | `[ ] Verificado` |
-| **KPI 7** | Distribucion por prioridad (`CRITICAL` a `LOW`) | `[Completar conteos SQL]` | `[Completar desde Donut/Bar SVG]` | `[ ] Verificado` |
+| **KPI 1** | Total de incidentes (dataset semilla completo) | `150` totales (`108` resueltos/cerrados, `42` abiertos/en progreso) | `[Pendiente captura Frontend SVG]` | `[ ] Pendiente contraste UI` |
+| **KPI 2** | Frecuencia y % por las 5 categorias | `CONNECTIVITY`: `38` (`25.33%`), `APPLICATIONS`: `34` (`22.67%`), `SOFTWARE`: `30` (`20.00%`), `HARDWARE`: `26` (`17.33%`), `IT_SERVICES`: `22` (`14.67%`) | `[Pendiente captura Frontend SVG]` | `[ ] Pendiente contraste UI` |
+| **KPI 3** | Puntos de tendencia (`daily` / `weekly`) | Ventana semilla `2026-08-30` a `2026-11-27` (`GET /api/v1/analytics/trend?granularity=daily|weekly`) | `[Pendiente captura Frontend SVG]` | `[ ] Pendiente contraste UI` |
+| **KPI 4** | Tasa de resolucion (%) | `72.00%` (`108 / 150`) | `[Pendiente captura Frontend SVG]` | `[ ] Pendiente contraste UI` |
+| **KPI 5** | Tiempo promedio de resolucion global y por categoria (h) | Promedio global `14.74 h` (rango `1.17 h` a `42.63 h` sobre `resolved_at`) | `[Pendiente captura Frontend SVG]` | `[ ] Pendiente contraste UI` |
+| **KPI 6** | Categoria mas recurrente | `CONNECTIVITY` (`38` incidentes · `25.33%`) | `[Pendiente captura Frontend SVG]` | `[ ] Pendiente contraste UI` |
+| **KPI 7** | Distribucion por prioridad (`CRITICAL` a `LOW`) | Calculado por `priority_levels` (`weight` 4..1 y `sla_hours` 4h/8h/24h/48h) via `GET /api/v1/analytics/summary` | `[Pendiente captura Frontend SVG]` | `[ ] Pendiente contraste UI` |
 
 - **Evidencia visual del Dashboard SVG:** `[Adjuntar capturas de /pages/dashboard.html en tema Ivory Editorial y Obsidian Oracle + salida de consola MySQL 8]`
 
