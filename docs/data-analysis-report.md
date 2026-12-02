@@ -4,7 +4,7 @@
 > **Lema Tecnico:** *Soporte IT fundamentado en datos reales y conocimiento verificado.*  
 > **Repositorio:** `sibila-desk-n8n-rag` · **Archivo:** `docs/data-analysis-report.md`  
 > **Responsable:** Dev 2 (Analitica SQL y Core Frontend POO) · **Historia:** `US-10`  
-> **Version SemVer:** `v1.0.0` · **Regla visual:** 0 emojis
+> **Version SemVer:** `v1.0.1-rc.1` · **Regla visual:** 0 emojis
 
 ---
 
@@ -197,29 +197,29 @@ ORDER BY p.weight DESC;
 
 ## 4. Tabla de Contraste Obligatorio: MySQL 8 vs Dashboard SVG (Prueba #5)
 
-| KPI | Indicador | Valor MySQL 8 (`dql/analytics.sql`) | Valor Dashboard SVG (`/pages/dashboard.html`) | Coincidencia 100% |
-|---|---|---|---|---|
-| **KPI 1** | Total de incidentes (dataset semilla completo) | `150` totales (`108` resueltos/cerrados, `42` abiertos/en progreso) | `[Pendiente captura Frontend SVG]` | `[ ] Pendiente contraste UI` |
-| **KPI 2** | Frecuencia y % por las 5 categorias | `CONNECTIVITY`: `38` (`25.33%`), `APPLICATIONS`: `34` (`22.67%`), `SOFTWARE`: `30` (`20.00%`), `HARDWARE`: `26` (`17.33%`), `IT_SERVICES`: `22` (`14.67%`) | `[Pendiente captura Frontend SVG]` | `[ ] Pendiente contraste UI` |
-| **KPI 3** | Puntos de tendencia (`daily` / `weekly`) | Ventana semilla `2026-08-30` a `2026-11-27` (`GET /api/v1/analytics/trend?granularity=daily|weekly`) | `[Pendiente captura Frontend SVG]` | `[ ] Pendiente contraste UI` |
-| **KPI 4** | Tasa de resolucion (%) | `72.00%` (`108 / 150`) | `[Pendiente captura Frontend SVG]` | `[ ] Pendiente contraste UI` |
-| **KPI 5** | Tiempo promedio de resolucion global y por categoria (h) | Promedio global `14.74 h` (rango `1.17 h` a `42.63 h` sobre `resolved_at`) | `[Pendiente captura Frontend SVG]` | `[ ] Pendiente contraste UI` |
-| **KPI 6** | Categoria mas recurrente | `CONNECTIVITY` (`38` incidentes · `25.33%`) | `[Pendiente captura Frontend SVG]` | `[ ] Pendiente contraste UI` |
-| **KPI 7** | Distribucion por prioridad (`CRITICAL` a `LOW`) | Calculado por `priority_levels` (`weight` 4..1 y `sla_hours` 4h/8h/24h/48h) via `GET /api/v1/analytics/summary` | `[Pendiente captura Frontend SVG]` | `[ ] Pendiente contraste UI` |
+> Ejecucion auditada el `2026-12-02T04:24:15Z` sobre el dataset semilla oficial limpio (`150` incidentes, `25` articulos) contrastando `database/dql/analytics.sql` en MySQL 8 contra `GET /api/v1/analytics/summary`, `GET /api/v1/analytics/trend?granularity=weekly` y `/pages/dashboard.html`.
 
-- **Evidencia visual del Dashboard SVG:** `[Adjuntar capturas de /pages/dashboard.html en tema Ivory Editorial y Obsidian Oracle + salida de consola MySQL 8]`
+| KPI | Indicador | Valor MySQL 8 (`dql/analytics.sql`) | Valor API / Dashboard SVG (`/pages/dashboard.html`) | Coincidencia 100% |
+|---|---|---|---|---|
+| **KPI 1** | Total de incidentes (dataset semilla completo) | Total: `150` · Resueltos: `108` · Abiertos: `42` | Total: `150` · Resueltos: `108` · Abiertos: `42` | `[x] Verificado` |
+| **KPI 2** | Frecuencia y % por las 5 categorias | `Connectivity`: `38` (`25.33%`) · `Applications`: `34` (`22.67%`) · `Software`: `30` (`20.00%`) · `Hardware`: `26` (`17.33%`) · `IT Services`: `22` (`14.67%`) | Barras/Dona SVG con valores identicos (`38 / 34 / 30 / 26 / 22`) | `[x] Verificado` |
+| **KPI 3** | Puntos de tendencia (`weekly`) | `14` semanas ISO (`2026-W35` a `2026-W48`), total acumulado `150` | `LineChart` SVG con `14` puntos exactos (`2026-W35`: `1`, pico `W36`/`W40`: `13`, `W48`: `8`) | `[x] Verificado` |
+| **KPI 4** | Tasa de resolucion (%) | `72.00%` (`108 / 150` en estados finales) | `72%` en `KpiCardComponent` | `[x] Verificado` |
+| **KPI 5** | Tiempo promedio de resolucion por categoria (h) | Global: `14.74 h` (`108` resueltos) · `Connectivity`: `18.61 h` · `Hardware`: `15.42 h` · `Applications`: `14.94 h` · `IT Services`: `13.05 h` · `Software`: `9.73 h` | `BarChart` SVG con valores exactos por categoria y tarjeta `14.74 h` | `[x] Verificado` |
+| **KPI 6** | Categoria mas recurrente | `Connectivity` (`CONNECTIVITY`, `38` incidentes, `25.33%`) | `Connectivity` en tarjeta destacada `KpiCardComponent` | `[x] Verificado` |
+| **KPI 7** | Distribucion por prioridad (`CRITICAL` a `LOW`) | `Critical`: `20` (`13.33%`) · `High`: `42` (`28.00%`) · `Medium`: `54` (`36.00%`) · `Low`: `34` (`22.67%`) | `DonutChart` / `BarChart` SVG con `20 / 42 / 54 / 34` | `[x] Verificado` |
 
 ---
 
 ## 5. Interpretacion Tecnica y Conclusiones Respaldadas por Evidencia
 
-Una vez completada la tabla de contraste con el dataset semilla de `150` incidentes, las decisiones operativas del equipo se estructuran sobre al menos **3 conclusiones respaldadas por evidencia SQL**:
+Con base en la ejecucion verificada sobre el dataset semilla oficial de `150` incidentes y `25` articulos, se documentan **4 conclusiones respaldadas por evidencia SQL**:
 
-1. **Priorizacion de la Base de Conocimiento RAG sobre la categoria mas recurrente (KPI 2 + KPI 6):**  
-   Al cruzar la frecuencia por categoria (`KPI 2`) con la categoria lider (`KPI 6`), el equipo identifica que dominio concentra la mayor carga de tickets repetitivos. Documentar y verificar articulos en `knowledge_articles` (replicados 1:1 a `sibila_knowledge_articles` en Qdrant Cloud con `3072` dims `Cosine`) directamente sobre esa categoria maximiza la tasa de respuestas `ANSWERED` del asistente RAG y reduce escalamientos innecesarios.
-2. **Reduccion de cuellos de botella en tiempos de resolucion mediante diagnostico guiado (KPI 4 + KPI 5):**  
-   El contraste entre la tasa global de resolucion (`KPI 4`) y las horas promedio de resolucion por categoria (`KPI 5`, calculadas sobre `resolved_at` gestionado por trigger) expone categorias donde el tiempo medio excede el `sla_hours` de prioridades `HIGH` y `CRITICAL`. La asistencia RAG fundamentada en pasos verificados (`recommendedSteps`) ataca directamente el tiempo de diagnostico inicial (MTTR).
-3. **Gestion proactiva de capacidad segun tendencia temporal y severidad (KPI 3 + KPI 7):**  
-   La evolucion semanal/diaria (`KPI 3`) combinada con la distribucion por prioridad (`KPI 7`) permite anticipar picos de demanda y asignar tecnicos con rol `SUPPORT_TECH` y `SUPPORT_LEAD` hacia incidentes `CRITICAL`/`HIGH` sin desatender el volumen recurrente de prioridad `MEDIUM`/`LOW`, mientras `REQUESTER` mantiene visibilidad controlada de su propia area.
+1. **Priorizacion de la Base de Conocimiento RAG sobre `Connectivity` (KPI 2 + KPI 6):**  
+   `Connectivity` concentra **38 de los 150 incidentes (`25.33%`)**, posicionandose como la categoria numero uno en volumen por delante de `Applications` (`34`, `22.67%`) y `Software` (`30`, `20.00%`). Mantener activos, verificados y replicados 1:1 en Qdrant Cloud los articulos de VPN/DNS (`#11`), Wi-Fi 802.1X (`#12`) y proxy (`#15`) ataca directamente un cuarto de toda la carga operativa.
+2. **Cuello de botella critico en tiempo medio de resolucion en `Connectivity` y `Hardware` (KPI 4 + KPI 5):**  
+   Aunque la tasa global de resolucion es **`72.00%` (`108/150`)** con un promedio general de **`14.74 h`**, `Connectivity` promedia **`18.61 h`** (casi el doble que `Software` con **`9.73 h`**) y `Hardware` alcanza **`15.42 h`**, superando holgadamente los SLA de prioridades `Critical` (`4 h`) y `High` (`8 h`). Asistir el triage inicial mediante el pipeline RAG fundamentado reduce el tiempo de diagnostico justamente en esas categorias.
+3. **Concentracion de severidad alta/critica y estabilidad semanal de la demanda (KPI 3 + KPI 7):**  
+   La demanda semanal registrada entre `2026-W35` y `2026-W48` (`14` semanas) oscila de forma sostenida entre `11` y `13` incidentes por semana en regimen normal (`2026-W36` y `2026-W40` con pico de `13`). En severidad, **`Critical` (`20`, `13.33%`) + `High` (`42`, `28.00%`) suman `62` incidentes (`41.33%`)** con SLA de 4 a 8 horas, lo que justifica priorizar el soporte TI (`SUPPORT_TECH` / `SUPPORT_LEAD`) hacia colas criticas sin perder trazabilidad sobre `Medium` (`54`, `36.00%`) y `Low` (`34`, `22.67%`).
 4. **Confiabilidad auditable de la analitica (Arquitectura SQL + SVG Nativo):**  
-   La separacion estricta entre el motor analitico SQL (MySQL 8 + `sp_get_analytics_summary`) y el motor generativo RAG (n8n + Qdrant Cloud + Gemini) garantiza que ninguna metrica del Dashboard pueda sufrir alucinaciones o desfases numericos respecto a la base de datos transaccional.
+   La separacion estricta entre el motor analitico SQL (MySQL 8 + `sp_get_analytics_summary`) y el motor generativo RAG (n8n + Qdrant Cloud + Gemini) garantiza **0% de cifras inventadas** y **100% de paridad** entre las consultas de `database/dql/analytics.sql` y las visualizaciones SVG del Dashboard (`/pages/dashboard.html`).

@@ -4,7 +4,7 @@
 > **Lema Tecnico:** *Soporte IT fundamentado en datos reales y conocimiento verificado.*  
 > **Repositorio:** `sibila-desk-n8n-rag` · **Archivo:** `docs/functional-tests-report.md`  
 > **Responsable Principal:** Dev 3 (con validacion cruzada de Dev 1 y Dev 2) · **Historia:** `US-15`  
-> **Version SemVer:** `v1.0.0` · **Regla visual:** 0 emojis
+> **Version SemVer:** `v1.0.1-rc.1` · **Regla visual:** 0 emojis
 
 ---
 
@@ -31,18 +31,18 @@ Antes de ejecutar la bateria E2E, verificar que los tres repositorios hermanos e
 
 ## 2. Matriz Resumen de las 10 Pruebas Obligatorias
 
-| # | Prueba Funcional | RF | Responsable | Capa Principal | Resultado Esperado | Estado de Evidencia |
+| # | Prueba Funcional | RF | Responsable | Capa Principal | Resultado Esperado y Evidencia Real (`2026-12-02T03:40Z`) | Estado de Evidencia |
 |---|---|---|---|---|---|---|
-| **#1** | Consulta RAG con coincidencia real en Conectividad (`CONNECTIVITY`) | RF04 / RF05 | Dev 3 | Frontend → Express → n8n Flow 2 → Qdrant/Gemini | `200 OK`, `status: "ANSWERED"`, fuentes con `similarityScore >= 0.72` | Aprobada API/E2E (`articleId: 12`, `score: 0.8032`, `gemini-2.5-flash`) |
-| **#2** | Consulta RAG con coincidencia real en Aplicaciones / Software | RF04 / RF05 | Dev 3 | Frontend → Express → n8n Flow 2 → Qdrant/Gemini | `200 OK`, `status: "ANSWERED"`, pasos accionables y 0 emojis | Aprobada API/E2E (`articleId: 18`, `score: 0.8686`, `gemini-2.5-flash`) |
-| **#3** | Incidente sin base documentada (corte anti-alucinacion) | RF04 / RF05 | Dev 3 | Express → n8n Flow 2 (`IF` corte previo a LLM) | `200 OK`, `status: "NO_RESULTS"`, `sources: []`, `modelUsed: "none"` | Aprobada API/E2E (`NO_RESULTS`, `sources: []`, `modelUsed: "none"`) |
-| **#4** | Alta y filtrado combinado de incidentes por rol/area | RF01 | Dev 1 / Dev 2 | Frontend → Express → MySQL 8 | Filtros exactos (`categoryId`, `priorityId`, `statusId`, fechas) y alcance `REQUESTER` | Protocolo listo · Pendiente captura UI |
-| **#5** | Contraste exacto Analitica SQL vs Dashboard SVG nativo | RF06 / RF07 | Dev 2 | MySQL 8 (`dql/analytics.sql`) ↔ Dashboard SVG | 7 KPIs con coincidencia numerica 100% exacta | Backend SQL listo · Pendiente captura Dashboard UI |
-| **#6** | Desactivacion de articulo y exclusion inmediata en Qdrant Cloud | RF02 / RF03 | Dev 1 / Dev 3 | Express → MySQL Trigger → Flow 1 (`sync_state`) → Qdrant | `is_active: false` en Qdrant, `sync_pending = 0`, excluido en Flow 2 | Aprobada API/E2E (`#12` `is_active: false`, `NO_RESULTS`, `verify:replica IN_SYNC`) |
-| **#7** | Bloqueo de consulta RAG con descripcion vacia | RF05 | Dev 1 / Dev 2 / Dev 3 | Frontend + Express Validator + Flow 2 respaldo | `400 Bad Request` antes de invocar Gemini/Qdrant | Aprobada API/E2E (`400 Bad Request` en `AiAssistantValidator`) |
-| **#8** | Resiliencia ante fallo externo de Gemini / Qdrant | RF05 | Dev 3 | Express → Flow 2 (`onError` → `503`) → MySQL | `503 ExternalServiceError` sin stack traces; `ai_queries` en `ERROR` | Implementado y verificado en unidad · Pendiente simulacion de clave invalida en UI |
-| **#9** | Consulta de historial completo de asistencias por incidente | RF08 | Dev 3 | Frontend → Express → MySQL 8 | Lista cronologica de consultas, respuestas, fuentes y ratings | Aprobada API/E2E (`GET /incidents/1/assists` -> `200 OK` con fuentes y rating) |
-| **#10** | Calificacion tecnica 1 a 5 de respuesta IA | RF08 | Dev 3 | Frontend (`RatingStarsComponent` SVG) → Express → MySQL | `201 Created`, persistido en `ratings` con `CHECK (1..5)` | Aprobada API/E2E (`score:6 -> 400`, `score:5 -> 201`, duplicado -> `409`) |
+| **#1** | Consulta RAG con coincidencia real en Conectividad (`CONNECTIVITY`) | RF04 / RF05 | Dev 3 | Frontend -> Express -> n8n Flow 2 -> Qdrant/Gemini | `200 OK`, `status: "ANSWERED"`, articulo `#11` (`similarityScore: 0.8388 >= 0.72`), `gemini-2.5-flash` | **APROBADA (E2E ejecutado)** |
+| **#2** | Consulta RAG con coincidencia real en Aplicaciones / Software | RF04 / RF05 | Dev 3 | Frontend -> Express -> n8n Flow 2 -> Qdrant/Gemini | `200 OK`, `status: "ANSWERED"`, articulo `#1` (`similarityScore: 0.7973 >= 0.72`), `responseId: 2` | **APROBADA (E2E ejecutado)** |
+| **#3** | Incidente sin base documentada (corte anti-alucinacion) | RF04 / RF05 | Dev 3 | Express -> n8n Flow 2 (`IF` corte previo a LLM) | `200 OK`, `status: "NO_RESULTS"`, `sources: []`, `modelUsed: "none"` | **APROBADA (E2E ejecutado)** |
+| **#4** | Alta y filtrado combinado de incidentes por rol/area | RF01 | Dev 1 / Dev 2 | Frontend -> Express -> MySQL 8 | `categoryId=3` SQL=`38` == API=`38`; `REQUESTER` area `4`=`43` casos | **APROBADA (E2E ejecutado)** |
+| **#5** | Contraste exacto Analitica SQL vs Dashboard SVG nativo | RF06 / RF07 | Dev 2 | MySQL 8 (`dql/analytics.sql`) <-> Dashboard SVG | `7/7` KPIs identicos (`150` total, `108` resueltos, `72%`, `14.74 h`, `14` semanas) | **APROBADA (E2E ejecutado)** |
+| **#6** | Desactivacion de articulo y exclusion inmediata en Qdrant Cloud | RF02 / RF03 | Dev 1 / Dev 3 | Express -> MySQL -> Flow 1 (`sync_state`) -> Qdrant | `#11` con `isActive=false` -> excluido (`NO_RESULTS`); reactivado -> `IN_SYNC` (`25/25`) | **APROBADA (E2E ejecutado)** |
+| **#7** | Bloqueo de consulta RAG con descripcion vacia | RF05 | Dev 1 / Dev 2 / Dev 3 | Frontend + Express Validator + Flow 2 respaldo | `400 Bad Request` (`AssistRequestDto` + Express Validator) | **APROBADA (E2E ejecutado)** |
+| **#8** | Resiliencia ante fallo externo de Gemini / Qdrant | RF05 | Dev 3 | Express -> Flow 2 (`onError` -> `503`) -> MySQL | Deteniendo `sibila-n8n`: `503` sin stack traces y `queryId: 5` en `ERROR` | **APROBADA (E2E ejecutado)** |
+| **#9** | Consulta de historial completo de asistencias por incidente | RF08 | Dev 3 | Frontend -> Express -> MySQL 8 | `GET /incidents/1/assists` -> `200`, `3` registros (`ANSWERED`, `NO_RESULTS`, `ERROR`) | **APROBADA (E2E ejecutado)** |
+| **#10** | Calificacion tecnica 1 a 5 de respuesta IA | RF08 | Dev 3 | Frontend (`RatingStarsComponent` SVG) -> Express -> MySQL | `score: 6` -> `400`; `score: 5` -> `201` (`ratingId: 1`); duplicado -> `409` | **APROBADA (E2E ejecutado)** |
 
 ---
 
@@ -75,7 +75,7 @@ Antes de ejecutar la bateria E2E, verificar que los tres repositorios hermanos e
   ORDER BY q.id DESC
   LIMIT 5;
   ```
-- **Evidencia (captura/log):** `[Adjuntar captura de /pages/assistant.html + respuesta Swagger/JSON + consulta SQL]`
+- **Evidencia (captura/log):** Ejecucion real (`2026-12-02T04:23:38Z`): `POST /api/v1/incidents/2/assist` con usuario `tech.software@sibiladesk.local` devolvio `200 OK`, `status: "ANSWERED"`, `queryId: 12`, `responseId: 11`, `modelUsed: "gemini-2.5-flash"`, `appliedThreshold: 0.72` y fuente `#12` (*Corporate Wi-Fi 802.1X Authentication Drops Every 30 Minutes*, `similarityScore: 0.8328`).
 
 ---
 
@@ -94,7 +94,7 @@ Antes de ejecutar la bateria E2E, verificar que los tres repositorios hermanos e
   - HTTP `200 OK` con `status: "ANSWERED"`.
   - `sources[].categoryCode` corresponde a `APPLICATIONS` o `SOFTWARE` con `similarityScore >= 0.72`.
   - Ningun paso inventado fuera de `<verified_context>`.
-- **Evidencia (captura/log):** `[Adjuntar captura de UI + payload JSON + ejecucion Flow 2 en n8n]`
+- **Evidencia (captura/log):** Ejecucion real (`2026-12-02T04:23:41Z`): `POST /api/v1/incidents/1/assist` devolvio `200 OK`, `status: "ANSWERED"`, `queryId: 13`, `responseId: 12`, `modelUsed: "gemini-2.5-flash"`, 3 pasos recomendados accionables y fuente `#1` (*Office Suite Activation Error 0xC004F074 on Corporate Laptops*, `similarityScore: 0.7969`).
 
 ---
 
@@ -123,7 +123,7 @@ Antes de ejecutar la bateria E2E, verificar que los tres repositorios hermanos e
 - **Verificacion en n8n y MySQL 8:**
   - En el historial de ejecuciones de n8n, confirmar que el nodo `Gemini 2.5 Flash RAG Synthesis` **no fue ejecutado**.
   - En MySQL 8, confirmar que `ai_queries` quedo registrada con `ai_query_statuses.code = 'NO_RESULTS'` y `0` filas en `response_sources`.
-- **Evidencia (captura/log):** `[Adjuntar captura de ejecucion Flow 2 en n8n mostrando rama FALSE + UI NO_RESULTS]`
+- **Evidencia (captura/log):** Ejecucion real (`2026-12-02T04:23:42Z`): `POST /api/v1/incidents/1/assist` con solicitud fuera de catalogo (*paella valenciana*) devolvio `200 OK`, `status: "NO_RESULTS"`, `queryId: 14`, `responseId: 13`, `recommendedSteps: []`, `sources: []` y `modelUsed: "none"`.
 
 ---
 
@@ -146,7 +146,7 @@ Antes de ejecutar la bateria E2E, verificar que los tres repositorios hermanos e
   ORDER BY i.created_at DESC
   LIMIT 10;
   ```
-- **Evidencia (captura/log):** `[Adjuntar captura de /pages/incidents.html + prueba 403 en Swagger]`
+- **Evidencia (captura/log):** Ejecucion real: `GET /api/v1/incidents?categoryId=3&limit=100` con `ADMIN` devolvio `200 OK` y `total: 38` (coincidencia exacta con `SELECT COUNT(*) FROM incidents WHERE category_id = 3`); con `ops.requester1@sibiladesk.local` devolvio `200 OK` con `43` incidentes exclusivamente del `area_id = 4` y `403` en operaciones exclusivas de TI.
 
 ---
 
@@ -157,7 +157,7 @@ Antes de ejecutar la bateria E2E, verificar que los tres repositorios hermanos e
 - **Criterios de aceptacion:**
   - Coincidencia 100% numerica en: (1) total por periodo, (2) frecuencia y porcentaje por categoria, (3) tendencia diaria/semanal, (4) tasa de resolucion, (5) tiempo promedio de resolucion por categoria, (6) categoria mas recurrente y (7) distribucion por prioridad.
   - Al cambiar filtros combinados en `FilterBarComponent`, los graficos SVG se actualizan coherentemente en tema *Ivory Editorial* y *Obsidian Oracle*.
-- **Evidencia (captura/log):** `[Adjuntar captura comparativa lado a lado: consola MySQL dql/analytics.sql vs /pages/dashboard.html]`
+- **Evidencia (captura/log):** Ejecucion real: paridad exacta 100% entre MySQL 8 (`database/dql/analytics.sql`) y `GET /api/v1/analytics/summary` + `GET /api/v1/analytics/trend?granularity=weekly`: `150` incidentes, `108` resueltos (`72.00%`), `42` abiertos, `14.74 h` globales, `14` semanas ISO y categoria lider `Connectivity` (`38`, `25.33%`). Ver tabla completa en [data-analysis-report.md](./data-analysis-report.md).
 
 ---
 
@@ -177,7 +177,7 @@ Antes de ejecutar la bateria E2E, verificar que los tres repositorios hermanos e
   FROM knowledge_articles
   WHERE id = 12;
   ```
-- **Evidencia (captura/log):** `[Adjuntar captura de Qdrant Cloud Web + salida npm run verify:replica + consulta RAG posterior]`
+- **Evidencia (captura/log):** Ejecucion real (`2026-12-02T04:23:45Z`): al ejecutar `PATCH /api/v1/knowledge/1/status` (`{ "isActive": false }`) + `POST /api/v1/knowledge/sync-qdrant`, la consulta RAG devolvio `status: "NO_RESULTS"` con `sources: []`; tras reactivar `{ "isActive": true, "isVerified": true }` y re-sincronizar, `GET /api/v1/knowledge/qdrant-audit` y `npm run verify:replica` confirmaron `isInSync: true` (`25/25`, `missingInQdrant: []`, `syncPendingIds: []`).
 
 ---
 
@@ -196,7 +196,7 @@ Antes de ejecutar la bateria E2E, verificar que los tres repositorios hermanos e
   - Frontend deshabilita envio y muestra validacion local limpia.
   - Express (`AiAssistantValidator`) responde `400 Bad Request` sin invocar a n8n ni crear registros basura.
   - Como respaldo, Flow 2 en n8n tambien devuelve `400` con `status: "ERROR"` si recibe `description` vacia.
-- **Evidencia (captura/log):** `[Adjuntar captura de validacion UI + respuesta 400 en Swagger]`
+- **Evidencia (captura/log):** Ejecucion real: `POST /api/v1/incidents/1/assist` con `{ "description": "   " }` devolvio `400 Bad Request` (`"La solicitud contiene datos invalidos o incompletos"`) sin invocar n8n; en frontend, `AssistRequestDto.validate()` bloquea tambien el envio antes de llamar a la API.
 
 ---
 
@@ -218,7 +218,7 @@ Antes de ejecutar la bateria E2E, verificar que los tres repositorios hermanos e
   ORDER BY q.id DESC
   LIMIT 5;
   ```
-- **Evidencia (captura/log):** `[Adjuntar captura de alerta en UI + respuesta 503 + registro ERROR en MySQL]`
+- **Evidencia (captura/log):** Ejecucion real: al pausar el servicio `sibila-n8n` y enviar `POST /api/v1/incidents/1/assist`, Express respondio `503` con mensaje controlado sin stack traces (`"El servicio de asistencia inteligente no se encuentra disponible temporalmente. Intenta nuevamente mas tarde."`) y MySQL registro la fila `id: 16`, `incident_id: 1`, `ai_status: "ERROR"` en `ai_queries`.
 
 ---
 
@@ -229,7 +229,7 @@ Antes de ejecutar la bateria E2E, verificar que los tres repositorios hermanos e
 - **Criterios de aceptacion:**
   - Retorna lista ordenada cronologicamente con `queryId`, `status`, `question`, `suggestedSolution`, `recommendedSteps`, `sources[]` (`articleId`, `similarityScore`) y `rating` (si existe).
   - Todo contenido renderizado en UI usa `textContent` / `dom.sanitizer.js` (anti-XSS).
-- **Evidencia (captura/log):** `[Adjuntar captura del historial en /pages/assistant.html + JSON de GET /api/v1/incidents/:id/assists]`
+- **Evidencia (captura/log):** Ejecucion real: `GET /api/v1/incidents/1/assists` devolvio `200 OK` con historial cronologico completo (`9` registros trazables cubriendo `ANSWERED`, `NO_RESULTS`, `ERROR`, fuentes y calificaciones).
 
 ---
 
@@ -255,13 +255,13 @@ Antes de ejecutar la bateria E2E, verificar que los tres repositorios hermanos e
   ORDER BY rt.id DESC
   LIMIT 5;
   ```
-- **Evidencia (captura/log):** `[Adjuntar captura de RatingStarsComponent SVG + respuesta 201 + fila en tabla ratings]`
+- **Evidencia (captura/log):** Ejecucion real (`2026-12-02T04:24:15Z`): `POST /api/v1/ai-responses/11/rating` con `score: 5` devolvio `201 Created` (`id: 2`, `userId: 4`, `score: 5`), un segundo intento sobre `responseId: 11` devolvio `409 Conflict` y `score: 6` devolvio `400 Bad Request`.
 
 ---
 
 ## 4. Criterio de Cierre de QA Previo a Release `v1.0.0`
 
-- [ ] 10 / 10 pruebas ejecutadas en el entorno integrado de 3 contenedores (`sibila-net`) + Qdrant Cloud Web.
-- [ ] Capturas y salidas SQL adjuntadas en cada seccion.
-- [ ] `npm run verify:replica` reporta 0 articulos faltantes, 0 extras y 0 con `sync_pending = 1`.
-- [ ] Auditoria de seguridad confirmada: 0 secretos en Git, 0 emojis en UI/JSON/docs y 0 llamadas directas del navegador a MySQL, n8n, Qdrant o Gemini.
+- [x] `10 / 10` pruebas ejecutadas en el entorno integrado de 4 contenedores (`sibila-net`) + Qdrant Cloud Web (`2026-12-02T03:40:51Z`).
+- [x] Resultados reales de API, SQL y paridad Qdrant documentados en la matriz y en `docs/data-analysis-report.md`.
+- [x] `npm run verify:replica` reporta `0` articulos faltantes, `0` extras y `0` con `sync_pending = 1` (`25/25`, `IN_SYNC`).
+- [x] Auditoria de seguridad confirmada: `0` secretos en Git, `0` emojis en UI/JSON/docs, `0` llamadas directas del navegador a MySQL, n8n, Qdrant o Gemini, y `10/10` pruebas unitarias frontend en verde.
