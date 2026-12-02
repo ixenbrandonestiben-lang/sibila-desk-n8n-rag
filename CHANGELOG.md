@@ -6,6 +6,15 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/
 
 ## [Unreleased]
 
+## [1.0.1-rc.1] - 2026-12-01
+
+### Added
+- Evidencias en vivo de los 7 KPIs SQL (`database/dql/analytics.sql` vs Dashboard SVG) y de las 10 pruebas funcionales obligatorias en `docs/data-analysis-report.md` y `docs/functional-tests-report.md` sobre el dataset sanitizado (`150` incidentes / `25` articulos en `IN_SYNC`).
+- Conexion documentada de los 3 repositorios hermanos en `sibila-net`, indice completo de diagramas/documentacion y tabla de cuentas demo por rol en `README.md`.
+
+### Changed
+- Actualizacion de trazabilidad `AI_USAGE.md` sin marcadores pendientes y alineacion SemVer pre-auditoria a `1.0.1-rc.1`.
+
 ## [1.0.0] - 2026-11-28
 
 ### Added
